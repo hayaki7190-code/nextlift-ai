@@ -1,1559 +1,1054 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
-<meta name="theme-color" content="#000000" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="NextLift AI" />
-<meta name="description" content="記録の摩擦ゼロ。AIによる成長ナビゲーション。" />
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icon-192.png" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"/>
+<meta name="theme-color" content="#000"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="NextLift"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
 <title>NextLift AI</title>
-
 <style>
-/* =============================================
-   NEXTLIFT AI — DESIGN SYSTEM
-   ============================================= */
-:root {
-  --bg:        #000000;
-  --card:      rgba(255,255,255,0.04);
-  --card-b:    rgba(255,255,255,0.08);
-  --accent:    #0a84ff;
-  --accent-bg: rgba(10,132,255,0.12);
-  --accent-gl: rgba(10,132,255,0.35);
-  --green:     #30d158;
-  --yellow:    #ffd60a;
-  --red:       #ff453a;
-  --orange:    #ff9f0a;
-  --t1:        #ffffff;
-  --t2:        rgba(255,255,255,0.55);
-  --t3:        rgba(255,255,255,0.3);
-  --r:         20px;
-  --rs:        14px;
-  --rl:        26px;
+:root{
+  --a:#0a84ff;--g:#30d158;--y:#ffd60a;--r:#ff453a;--o:#ff9f0a;--pu:#bf5af2;
+  --card:rgba(255,255,255,.05);--cb:rgba(255,255,255,.09);
+  --t1:#fff;--t2:rgba(255,255,255,.55);--t3:rgba(255,255,255,.28);
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
 }
-
-*,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0; }
-html { background:#000; color:#fff; height:100%; }
-body {
-  background:#000 !important; color:#fff !important;
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html{background:#000;color:#fff;height:100%}
+body{
+  background:#000!important;color:#fff!important;
   font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','Hiragino Sans','Noto Sans JP',sans-serif;
-  -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
-  min-height:100vh; min-height:100dvh;
-  padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+  min-height:100dvh;padding-bottom:calc(58px + var(--sb));font-size:13px;
 }
-::-webkit-scrollbar { width:0; height:0; }
-* { scrollbar-width:none; }
-::selection { background:#0a84ff; color:#fff; }
-a { color:inherit; text-decoration:none; }
-button,input { font-family:inherit; outline:none; }
-input::placeholder { color:rgba(255,255,255,0.3); }
+::-webkit-scrollbar{width:0;height:0}*{scrollbar-width:none}
+::selection{background:#0a84ff;color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;outline:none}
+input::placeholder{color:var(--t3)}
 
-/* ---- KEYFRAMES ---- */
-@keyframes spin    { to{transform:rotate(360deg)} }
-@keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
-@keyframes fadeUp  { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
-@keyframes slideUp { from{opacity:0;transform:translateY(100%)} to{opacity:1;transform:translateY(0)} }
-@keyframes popIn   { from{opacity:0;transform:scale(0.92)} to{opacity:1;transform:scale(1)} }
-@keyframes countUp { from{transform:scale(1.4);opacity:0} to{transform:scale(1);opacity:1} }
-@keyframes ringFill{ from{stroke-dashoffset:var(--ring-full)} to{stroke-dashoffset:var(--ring-off)} }
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes bop{0%,100%{transform:scale(1)}45%{transform:scale(1.25)}}
+.fu{animation:fadeUp .38s cubic-bezier(.22,1,.36,1) both}
+.fu1{animation-delay:.05s}.fu2{animation-delay:.1s}.fu3{animation-delay:.15s}
 
-.fade-up  { animation:fadeUp  0.5s cubic-bezier(0.22,1,0.36,1) both; }
-.fade-in  { animation:fadeIn  0.35s ease both; }
-.slide-up { animation:slideUp 0.32s cubic-bezier(0.22,1,0.36,1) both; }
-.pop-in   { animation:popIn   0.28s cubic-bezier(0.22,1,0.36,1) both; }
-.d1 { animation-delay:0.07s; }
-.d2 { animation-delay:0.14s; }
-.d3 { animation-delay:0.21s; }
-.d4 { animation-delay:0.28s; }
+#app{max-width:430px;margin:0 auto}
+.screen{display:none}.screen.active{display:block}
 
-/* ---- LAYOUT SHELL ---- */
-#app { position:relative; max-width:480px; margin:0 auto; }
+/* PAGE HEADER */
+.ph{padding:calc(var(--st) + 48px) 16px 12px}
+.ph h1{font-size:18px;font-weight:800;letter-spacing:-.3px}
 
-/* ---- SCREENS ---- */
-.screen { display:none; }
-.screen.active { display:block; }
+/* BOTTOM NAV */
+#bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:6px 0 calc(var(--sb) + 2px);
+}
+.bni{max-width:430px;margin:0 auto;display:flex;justify-content:space-around}
+.nb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 8px;border-radius:10px;border:none;background:none;cursor:pointer;color:var(--t3);min-width:46px}
+.nb span{font-size:9px;font-weight:500}
+.nb .ni{padding:4px;border-radius:9px;transition:background .15s}
+.nb.on .ni{background:rgba(10,132,255,.18)}.nb.on{color:#0a84ff}.nb.on span{font-weight:700}
 
-/* ---- BOTTOM NAV ---- */
-#bottom-nav {
-  position:fixed; bottom:0; left:0; right:0; z-index:100;
-  background:rgba(0,0,0,0.88);
-  backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px);
-  border-top:1px solid rgba(255,255,255,0.08);
-  padding:10px 0 max(env(safe-area-inset-bottom,0px),8px);
-  max-width:480px; margin:0 auto;
-}
-/* fix: bottom-nav must span full width */
-#bottom-nav { max-width:100%; }
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--cb);border-radius:13px;padding:12px}
 
-.nav-inner { max-width:480px; margin:0 auto; display:flex; justify-content:space-around; align-items:center; }
-.nav-btn {
-  display:flex; flex-direction:column; align-items:center; gap:3px;
-  padding:4px 20px; border-radius:var(--rs); border:none; background:none;
-  cursor:pointer; color:var(--t3); transition:color 0.2s; min-width:56px;
-}
-.nav-btn svg { transition:color 0.2s; }
-.nav-btn span { font-size:10px; font-weight:500; transition:color 0.2s; }
-.nav-btn .nav-icon-wrap { padding:6px; border-radius:12px; transition:background 0.2s; }
-.nav-btn.active .nav-icon-wrap { background:rgba(10,132,255,0.18); }
-.nav-btn.active { color:#0a84ff; }
-.nav-btn.active span { font-weight:700; }
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:none;cursor:pointer;font-weight:600;transition:all .14s;border-radius:10px}
+.btn:active{transform:scale(.95)}
+.bp{background:var(--a);color:#fff;padding:8px 14px;font-size:12px;box-shadow:0 3px 12px rgba(10,132,255,.3)}
+.bs{background:rgba(255,255,255,.08);color:var(--t2);padding:6px 11px;font-size:12px;border:1px solid rgba(255,255,255,.1)}
+.bg{background:var(--g);color:#fff;padding:7px 13px;font-size:12px}
+.bd{background:rgba(255,69,58,.1);color:var(--r);padding:6px 10px;font-size:12px;border:1px solid rgba(255,69,58,.2)}
+.bgh{background:none;color:var(--t3);padding:4px}
+.bfw{width:100%;padding:11px;font-size:12px;border-radius:11px}
+.boi{background:rgba(10,132,255,.12);color:#0a84ff;padding:7px 13px;font-size:12px;border:1px solid rgba(10,132,255,.25)}
 
-/* ---- CARDS ---- */
-.card {
-  background:var(--card); border:1px solid var(--card-b);
-  border-radius:var(--r); padding:18px;
-}
-.card-sm { border-radius:var(--rs); padding:14px; }
+/* SKELETON */
+.sk{border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 75%);background-size:200% auto;animation:shimmer 1.4s linear infinite}
 
-/* ---- BUTTONS ---- */
-.btn-primary {
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  padding:12px 24px; border-radius:var(--rs); border:none; cursor:pointer;
-  background:var(--accent); color:#fff; font-weight:700; font-size:15px;
-  box-shadow:0 4px 22px var(--accent-gl); transition:all 0.18s;
-}
-.btn-primary:active { transform:scale(0.97); }
-.btn-secondary {
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  padding:10px 18px; border-radius:var(--rs); border:1px solid rgba(255,255,255,0.12);
-  cursor:pointer; background:rgba(255,255,255,0.07); color:var(--t2);
-  font-weight:600; font-size:13px; transition:all 0.18s;
-}
-.btn-secondary:active { transform:scale(0.97); }
-.btn-danger {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  padding:8px 14px; border-radius:var(--rs);
-  border:1px solid rgba(255,69,58,0.25); cursor:pointer;
-  background:rgba(255,69,58,0.1); color:var(--red);
-  font-weight:600; font-size:13px; transition:all 0.18s;
-}
-.btn-success {
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  padding:10px 20px; border-radius:var(--rs); border:none; cursor:pointer;
-  background:var(--green); color:#fff; font-weight:700; font-size:14px;
-}
-.btn-ghost {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  padding:8px; border-radius:10px; border:none; cursor:pointer;
-  background:none; color:var(--t3); transition:all 0.18s;
-}
-.btn-ghost:hover { color:var(--t2); }
+/* MODAL */
+.mo{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center}
+.mo.open{display:flex}
+.ms{width:100%;max-width:430px;border-radius:18px 18px 0 0;background:#0d0d0d;border:1px solid rgba(255,255,255,.1);max-height:84vh;display:flex;flex-direction:column;animation:slideUp .24s cubic-bezier(.22,1,.36,1) both}
+.msh{padding:13px 15px 9px;flex-shrink:0}
+.msb{overflow-y:auto;flex:1;padding-bottom:calc(var(--sb) + 8px)}
 
-/* ---- SHIMMER skeleton ---- */
-.shimmer {
-  border-radius:8px;
-  background:linear-gradient(90deg,rgba(255,255,255,0.04) 25%,rgba(255,255,255,0.10) 50%,rgba(255,255,255,0.04) 75%);
-  background-size:200% auto;
-  animation:shimmer 1.4s linear infinite;
-}
+/* INPUT */
+.inp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:8px 11px;color:#fff;font-size:12px;width:100%}
+.inp:focus{border-color:rgba(10,132,255,.5);background:rgba(10,132,255,.05)}
 
-/* ---- MODAL overlay ---- */
-.modal-overlay {
-  position:fixed; inset:0; z-index:200;
-  background:rgba(0,0,0,0.75);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  display:flex; align-items:flex-end;
-}
-.modal-sheet {
-  width:100%; max-width:480px; margin:0 auto;
-  border-radius:26px 26px 0 0;
-  background:#0d0d0d; border:1px solid rgba(255,255,255,0.1);
-  max-height:78vh; display:flex; flex-direction:column;
-  animation:slideUp 0.3s cubic-bezier(0.22,1,0.36,1) both;
-}
-.modal-scroll { overflow-y:auto; flex:1; padding-bottom:env(safe-area-inset-bottom,0px); }
+/* LABEL */
+.sl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
 
-/* ---- SECTION HEADERS ---- */
-.section-label {
-  font-size:11px; font-weight:700; letter-spacing:0.12em;
-  text-transform:uppercase; color:var(--t3);
-}
+/* CATEGORY TABS */
+.ctabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ct{flex-shrink:0;padding:4px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--t2);font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ct.on{background:rgba(10,132,255,.14);border-color:rgba(10,132,255,.35);color:#0a84ff}
 
-/* ---- DIAL INPUT ---- */
-.dial-wrap { display:flex; flex-direction:column; align-items:center; gap:5px; user-select:none; }
-.dial-val {
-  min-width:92px; padding:10px 14px; border-radius:16px;
-  background:rgba(10,132,255,0.08); border:1px solid rgba(10,132,255,0.22);
-  display:flex; align-items:baseline; justify-content:center; gap:3px;
-  cursor:ns-resize; touch-action:none;
-}
-.dial-num { font-size:30px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
-.dial-unit { font-size:13px; font-weight:500; color:var(--t2); margin-bottom:3px; }
-.dial-tick { display:flex; gap:3px; margin-top:4px; }
-.dial-tick span { border-radius:2px; background:rgba(255,255,255,0.15); width:3px; }
-.dial-btn {
-  width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px; font-weight:300; transition:all 0.15s;
-}
-.dial-btn:active { transform:scale(0.88); }
-.dial-dec { background:rgba(255,255,255,0.08); color:var(--t2); border:1px solid rgba(255,255,255,0.1); }
-.dial-inc { background:rgba(10,132,255,0.15); color:#0a84ff; border:1px solid rgba(10,132,255,0.3); }
+/* EXERCISE CARD in workout */
+.exc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:13px;overflow:hidden;margin-bottom:8px}
+.exh{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
+.exb{padding:0 12px 12px;display:none}
+.exb.open{display:block}
 
-/* ---- TAGS ---- */
-.tag { display:inline-block; padding:3px 10px; border-radius:100px; font-size:11px; font-weight:600; }
+/* SET ROW — compact grid */
+.sr-head{display:grid;grid-template-columns:20px 1fr 1fr auto;gap:4px;padding:2px 0 6px;align-items:center}
+.srow{display:grid;grid-template-columns:20px 1fr 1fr auto;gap:4px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.srow:last-of-type{border-bottom:none}
 
-/* ---- PROGRESS BAR ---- */
-.progress-track { background:rgba(255,255,255,0.08); border-radius:100px; overflow:hidden; }
-.progress-fill { height:100%; border-radius:100px; transition:width 1s cubic-bezier(0.34,1.56,0.64,1); }
+/* INLINE DIAL — tighter */
+.dbox{background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.18);border-radius:7px;padding:4px 6px;text-align:center;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.dnum{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.dpm{width:24px;height:24px;border-radius:50%;border:none;cursor:pointer;font-size:15px;font-weight:300;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dpm:active{transform:scale(.82)}
+.dm{background:rgba(255,255,255,.08);color:var(--t2);border:1px solid rgba(255,255,255,.1)}
+.dp{background:rgba(10,132,255,.14);color:#0a84ff;border:1px solid rgba(10,132,255,.24)}
 
-/* ---- HEADER common ---- */
-.page-header {
-  padding: calc(env(safe-area-inset-top,0px) + 52px) 20px 18px;
-}
+/* CALENDAR */
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cday{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--t3);cursor:pointer}
+.cday:hover{background:rgba(255,255,255,.05)}
+.cday.td{font-weight:800;color:#fff}
+.cday.tr{background:rgba(10,132,255,.2);color:#0a84ff;font-weight:700}
+.cday.tr.td{background:#0a84ff;color:#fff}
+.chd{font-size:9px;text-align:center;color:var(--t3);font-weight:600;padding-bottom:3px}
 
-/* ---- SETTINGS SCREEN ---- */
-.settings-row {
-  display:flex; align-items:center; justify-content:space-between;
-  padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.06);
-}
-.settings-row:last-child { border-bottom:none; }
-input[type=text].settings-input, input[type=password].settings-input {
-  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
-  border-radius:10px; padding:10px 14px; color:#fff; font-size:14px; width:100%;
-}
-input[type=text].settings-input:focus, input[type=password].settings-input:focus {
-  border-color:rgba(10,132,255,0.5); background:rgba(10,132,255,0.06);
-}
+/* SETTINGS ROW */
+.sfr{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.sfr:last-child{border-bottom:none}
 
-/* ---- TOGGLE ---- */
-.toggle { position:relative; width:50px; height:28px; cursor:pointer; }
-.toggle input { opacity:0; width:0; height:0; position:absolute; }
-.toggle-track {
-  position:absolute; inset:0; border-radius:100px;
-  background:rgba(255,255,255,0.15); transition:background 0.3s;
-}
-.toggle input:checked + .toggle-track { background:#0a84ff; }
-.toggle-thumb {
-  position:absolute; top:3px; left:3px;
-  width:22px; height:22px; border-radius:50%; background:#fff;
-  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
-  box-shadow:0 2px 6px rgba(0,0,0,0.4);
-}
-.toggle input:checked ~ .toggle-thumb { transform:translateX(22px); }
+/* RECOVERY RING */
+#rr{position:relative;width:76px;height:76px;flex-shrink:0}
+#rr svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#rr .rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
-/* ---- VISION screen ---- */
-#vision-video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
-#vision-canvas { position:absolute; inset:0; width:100%; height:100%; transform:scaleX(-1); mix-blend-mode:screen; }
+/* VISION */
+#vwrap{position:relative;border-radius:13px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);aspect-ratio:4/3}
+#vvid{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+#vcvs{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);mix-blend-mode:screen;display:none}
 
-/* ---- CHART ---- */
-.chart-bar-wrap { display:flex; align-items:flex-end; gap:6px; height:70px; }
-.chart-bar { flex:1; border-radius:6px 6px 0 0; min-width:8px; transition:height 1s cubic-bezier(0.34,1.56,0.64,1); }
+/* HISTORY TABLE */
+.ht{width:100%;border-collapse:collapse;font-size:10px}
+.ht th{color:var(--t3);font-weight:600;padding:2px 0;text-align:center;font-size:9px}
+.ht td{text-align:center;padding:2px 0;color:var(--t2)}.ht td.v{color:#fff;font-weight:600}
 
+/* TOAST */
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(14,14,14,.97);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600;color:#fff;opacity:0;transition:all .22s;pointer-events:none;z-index:500;backdrop-filter:blur(16px);white-space:nowrap;max-width:88vw;text-align:center}
+
+/* BODY ANALYSIS */
+#baphoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed rgba(255,255,255,.14);border-radius:13px;padding:24px 16px;cursor:pointer;transition:border-color .2s}
+#baphoto:hover,#baphoto.drag{border-color:rgba(10,132,255,.5)}
+#bapreview{width:100%;border-radius:11px;object-fit:cover;max-height:200px;display:none}
 </style>
 </head>
 <body>
 <div id="app">
 
-<!-- ==================== DASHBOARD ==================== -->
-<div id="screen-home" class="screen active">
-  <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;">
+<!-- HOME -->
+<div id="sc-home" class="screen active">
+  <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
     <div>
-      <p class="section-label" id="dash-date"></p>
-      <h1 style="font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-top:4px;">
-        NextLift <span style="color:#0a84ff;">AI</span>
-      </h1>
+      <p class="sl" id="hdate"></p>
+      <h1 style="margin-top:3px">NextLift <span style="color:#0a84ff">AI</span></h1>
     </div>
-    <button class="btn-primary" onclick="navigate('workout')" style="padding:10px 18px;font-size:14px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      開始
+    <button class="btn bp" onclick="nav('workout')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>記録開始
     </button>
   </div>
+  <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
 
-  <div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;">
-
-    <!-- Recovery card -->
-    <div class="card fade-up" style="display:flex;align-items:center;gap:20px;">
-      <div style="flex-shrink:0;">
-        <svg id="recovery-svg" width="110" height="110" style="transform:rotate(-90deg);">
-          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
-          <circle id="recovery-arc" cx="55" cy="55" r="46" fill="none" stroke="#0a84ff" stroke-width="9"
-            stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"
-            style="transition:stroke-dashoffset 1.3s cubic-bezier(0.34,1.56,0.64,1);filter:drop-shadow(0 0 7px #0a84ff80)"/>
-        </svg>
-        <div style="position:absolute;" id="recovery-label-wrap"><!-- positioned via JS --></div>
-      </div>
-      <!-- overlay text on ring -->
-      <div id="recovery-ring-wrap" style="position:relative;flex-shrink:0;width:110px;height:110px;">
-        <svg width="110" height="110" style="transform:rotate(-90deg);position:absolute;inset:0;">
-          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
-          <circle id="recovery-arc2" cx="55" cy="55" r="46" fill="none" stroke="#0a84ff" stroke-width="9"
-            stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"
-            style="transition:stroke-dashoffset 1.3s cubic-bezier(0.34,1.56,0.64,1);"/>
-        </svg>
-        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-          <span id="recovery-score-num" style="font-size:26px;font-weight:800;line-height:1;color:#0a84ff;">0</span>
-          <span id="recovery-score-lbl" style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:rgba(255,255,255,0.4);margin-top:2px;">READY</span>
-        </div>
-      </div>
-      <div style="flex:1;">
-        <p class="section-label" style="margin-bottom:6px;">回復度</p>
-        <p id="recovery-pct" style="font-size:34px;font-weight:800;letter-spacing:-1.5px;line-height:1;">0<span style="font-size:16px;font-weight:400;margin-left:3px;color:var(--t2);">%</span></p>
-        <p id="last-session-text" style="font-size:13px;margin-top:7px;color:var(--t2);">読み込み中...</p>
-      </div>
-    </div>
-
-    <!-- Stats row -->
-    <div class="fade-up d1" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
-      <div class="card" style="padding:14px 12px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff9f0a" stroke-width="2.5" style="margin-bottom:8px;"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#ff9f0a" stroke="none"/></svg>
-        <p id="stat-week" style="font-size:22px;font-weight:800;letter-spacing:-0.5px;line-height:1;">0<span style="font-size:11px;font-weight:400;margin-left:2px;color:var(--t3);">回</span></p>
-        <p style="font-size:11px;margin-top:4px;color:var(--t3);">今週</p>
-      </div>
-      <div class="card" style="padding:14px 12px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.5" style="margin-bottom:8px;"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
-        <p id="stat-total" style="font-size:22px;font-weight:800;letter-spacing:-0.5px;line-height:1;">0<span style="font-size:11px;font-weight:400;margin-left:2px;color:var(--t3);">回</span></p>
-        <p style="font-size:11px;margin-top:4px;color:var(--t3);">総回数</p>
-      </div>
-      <div class="card" style="padding:14px 12px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5" style="margin-bottom:8px;"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-        <p id="stat-vol" style="font-size:22px;font-weight:800;letter-spacing:-0.5px;line-height:1;">0<span id="stat-vol-unit" style="font-size:11px;font-weight:400;margin-left:2px;color:var(--t3);">kg</span></p>
-        <p style="font-size:11px;margin-top:4px;color:var(--t3);">前回Vol</p>
-      </div>
-    </div>
-
-    <!-- Volume chart (last 7 sessions) -->
-    <div class="card fade-up d2" id="vol-chart-wrap" style="display:none;">
-      <p class="section-label" style="margin-bottom:14px;">ボリューム推移</p>
-      <div class="chart-bar-wrap" id="vol-chart"></div>
-    </div>
-
-    <!-- AI Advice card -->
-    <div class="card fade-up d2" id="ai-card" style="position:relative;overflow:hidden;border-color:rgba(10,132,255,0.22);background:linear-gradient(135deg,rgba(10,132,255,0.09) 0%,rgba(0,0,0,0) 55%);">
-      <div style="position:absolute;top:0;right:0;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,0.13) 0%,transparent 70%);transform:translate(30%,-30%);pointer-events:none;"></div>
-      <div style="display:flex;align-items:flex-start;gap:12px;">
-        <div style="flex-shrink:0;padding:9px;border-radius:13px;background:rgba(10,132,255,0.14);">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#0a84ff" stroke="none"/></svg>
-        </div>
-        <div style="flex:1;min-width:0;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#0a84ff;">AI コーチ</span>
-            <button class="btn-ghost" onclick="fetchAIAdvice(true)" id="ai-refresh-btn" title="更新">
-              <svg id="ai-refresh-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            </button>
+    <!-- Recovery + stats combined -->
+    <div class="card fu" style="padding:12px 14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="rr">
+          <svg width="76" height="76" viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+            <circle id="rarc" cx="38" cy="38" r="31" fill="none" stroke="#0a84ff" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"
+              style="transition:stroke-dashoffset 1.1s cubic-bezier(.34,1.56,.64,1)"/>
+          </svg>
+          <div class="rc">
+            <span id="rnum" style="font-size:16px;font-weight:800;line-height:1;color:#0a84ff">0</span>
+            <span id="rlbl" style="font-size:7px;font-weight:700;letter-spacing:.1em;color:var(--t3);margin-top:1px">READY</span>
           </div>
-          <div id="ai-advice-content">
-            <div class="shimmer" style="height:14px;width:100%;margin-bottom:8px;"></div>
-            <div class="shimmer" style="height:14px;width:75%;"></div>
-          </div>
-          <p id="ai-advice-time" style="font-size:11px;margin-top:8px;color:var(--t3);display:none;"></p>
         </div>
+        <div style="flex:1;min-width:0">
+          <p id="hsince" style="font-size:11px;color:var(--t2);margin-bottom:6px">-</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+            <div><p id="sw" style="font-size:16px;font-weight:800;line-height:1">0</p><p style="font-size:9px;color:var(--t3);margin-top:2px">今週</p></div>
+            <div><p id="st" style="font-size:16px;font-weight:800;line-height:1">0</p><p style="font-size:9px;color:var(--t3);margin-top:2px">合計</p></div>
+            <div><p id="sv" style="font-size:16px;font-weight:800;line-height:1">-</p><p style="font-size:9px;color:var(--t3);margin-top:2px">前回Vol</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI advice (compact) -->
+    <div class="card fu fu1" id="aicard" style="border-color:rgba(10,132,255,.2);background:linear-gradient(120deg,rgba(10,132,255,.06),transparent 65%);padding:10px 12px">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#0a84ff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0a84ff;flex:1">今日のコーチ</span>
+        <button class="btn bgh" onclick="fetchAdv(true)" style="padding:3px">
+          <svg id="aispin" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
+      <div id="aibody">
+        <div class="sk" style="height:10px;width:100%;margin-bottom:4px"></div>
+        <div class="sk" style="height:10px;width:60%"></div>
       </div>
     </div>
 
     <!-- Recent sessions -->
-    <div class="fade-up d3" id="recent-wrap">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <span class="section-label">最近のトレーニング</span>
-        <button onclick="navigate('history')" style="background:none;border:none;cursor:pointer;font-size:13px;color:#0a84ff;">すべて見る</button>
+    <div id="hrecent" class="fu fu2" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+        <span class="sl">最近のトレーニング</span>
+        <button onclick="nav('history')" style="background:none;border:none;cursor:pointer;font-size:11px;color:#0a84ff;font-weight:600">すべて →</button>
       </div>
-      <div id="recent-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+      <div id="hlist" style="display:flex;flex-direction:column;gap:5px"></div>
     </div>
 
     <!-- Empty state -->
-    <div class="fade-up d2" id="empty-state" style="display:none;flex-direction:column;align-items:center;padding:52px 0;text-align:center;">
-      <div style="width:80px;height:80px;border-radius:24px;margin-bottom:20px;background:rgba(10,132,255,0.09);border:1px solid rgba(10,132,255,0.2);display:flex;align-items:center;justify-content:center;">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <div id="hempty" style="display:none;flex-direction:column;align-items:center;padding:28px 0 16px;text-align:center" class="fu fu1">
+      <div style="width:52px;height:52px;border-radius:16px;margin-bottom:12px;background:rgba(10,132,255,.09);border:1px solid rgba(10,132,255,.18);display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
       </div>
-      <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">最初のトレーニングを記録しよう</h3>
-      <p style="font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:28px;">記録を重ねるごとに<br>AIがあなたを成長させる</p>
-      <button class="btn-primary" onclick="navigate('workout')">ワークアウト開始</button>
+      <p style="font-size:14px;font-weight:700;margin-bottom:4px">最初のトレーニングを記録</p>
+      <p style="font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:16px">記録が積み上がるほど<br>より精度の高いアドバイスに</p>
+      <button class="btn bp" onclick="nav('workout')">ワークアウト開始</button>
     </div>
-
-  </div>
-</div><!-- /screen-home -->
-
-
-<!-- ==================== WORKOUT ==================== -->
-<div id="screen-workout" class="screen">
-  <div style="position:sticky;top:0;z-index:40;background:rgba(0,0,0,0.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,0.07);padding:calc(env(safe-area-inset-top,0px)+44px) 20px 14px;">
-    <div style="display:flex;align-items:center;justify-content:space-between;">
-      <div>
-        <h1 style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">ワークアウト</h1>
-        <p id="workout-vol-display" style="font-size:12px;margin-top:3px;color:var(--t2);min-height:18px;"></p>
-      </div>
-      <div style="display:flex;gap:8px;" id="workout-header-btns">
-        <button id="copy-last-btn" class="btn-secondary" onclick="copyLastSession()" style="display:none;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          前回コピー
-        </button>
-        <button id="finish-btn" class="btn-success" onclick="finishWorkout()" style="display:none;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
-          完了
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div style="padding:16px;" id="workout-exercises"></div>
-
-  <div style="padding:0 16px 8px;">
-    <button onclick="showExercisePicker()" style="width:100%;padding:16px;border-radius:20px;border:1px dashed rgba(255,255,255,0.16);background:rgba(255,255,255,0.03);color:var(--t2);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      種目を追加
-    </button>
-  </div>
-</div><!-- /screen-workout -->
-
-
-<!-- ==================== HISTORY ==================== -->
-<div id="screen-history" class="screen">
-  <div class="page-header">
-    <h1 style="font-size:26px;font-weight:800;letter-spacing:-0.5px;">トレーニング履歴</h1>
-    <p id="history-count" style="font-size:13px;margin-top:4px;color:var(--t2);"></p>
-  </div>
-
-  <div id="history-stats" style="display:none;padding:0 16px 14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;"></div>
-
-  <div id="history-list" style="padding:0 16px;display:flex;flex-direction:column;gap:10px;"></div>
-
-  <div id="history-empty" style="display:none;flex-direction:column;align-items:center;padding:80px 0;text-align:center;">
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" style="margin-bottom:16px;"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
-    <p style="font-size:14px;color:var(--t3);">まだトレーニング記録がありません</p>
-  </div>
-</div><!-- /screen-history -->
-
-
-<!-- ==================== VISION ==================== -->
-<div id="screen-vision" class="screen">
-  <div class="page-header">
-    <h1 style="font-size:26px;font-weight:800;letter-spacing:-0.5px;">AI Vision <span style="color:#0a84ff;">解析</span></h1>
-    <p style="font-size:13px;margin-top:4px;color:var(--t2);">リアルタイム姿勢解析・レップカウント</p>
-  </div>
-
-  <div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;">
-    <!-- Camera box -->
-    <div style="position:relative;border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);aspect-ratio:4/3;">
-      <video id="vision-video" playsinline muted style="display:none;"></video>
-      <canvas id="vision-canvas" style="display:none;"></canvas>
-      <div id="vision-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
-        <div style="width:80px;height:80px;border-radius:24px;background:rgba(10,132,255,0.09);border:1px solid rgba(10,132,255,0.2);display:flex;align-items:center;justify-content:center;">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        </div>
-        <div style="text-align:center;">
-          <p style="font-size:16px;font-weight:700;">AIカメラ解析</p>
-          <p style="font-size:13px;margin-top:6px;color:var(--t2);line-height:1.6;">スクワットのフォームと<br>レップ数を自動計測</p>
-        </div>
-      </div>
-      <div id="vision-error" style="display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 32px;text-align:center;">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff453a" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <p id="vision-error-msg" style="font-size:14px;color:var(--t2);"></p>
-      </div>
-      <div id="vision-angle-badge" style="display:none;position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:10px;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);">
-        <p style="font-size:12px;font-weight:700;color:#0a84ff;">膝角度: <span id="vision-angle-val">-</span>°</p>
-      </div>
-    </div>
-
-    <!-- Feedback -->
-    <div id="vision-feedback" class="card" style="border-color:rgba(255,255,255,0.15);">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <svg id="vision-fb-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <p id="vision-fb-text" style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.5);">カメラを起動してスクワットを始めてください</p>
-      </div>
-    </div>
-
-    <!-- Rep counters (hidden until active) -->
-    <div id="vision-counters" style="display:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <div class="card" style="text-align:center;padding:22px;">
-        <p id="vision-rep-count" style="font-size:52px;font-weight:800;color:#0a84ff;line-height:1;">0</p>
-        <p class="section-label" style="margin-top:8px;">REPS</p>
-      </div>
-      <div class="card" style="text-align:center;padding:22px;">
-        <p id="vision-phase-icon" style="font-size:36px;font-weight:800;color:#30d158;line-height:1;margin-top:8px;">—</p>
-        <p class="section-label" style="margin-top:8px;">PHASE</p>
-      </div>
-    </div>
-
-    <!-- MediaPipe status -->
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div id="mp-status-dot" style="width:8px;height:8px;border-radius:50%;background:#ffd60a;"></div>
-      <p id="mp-status-text" style="font-size:12px;color:var(--t3);">MediaPipe 読み込み中...</p>
-    </div>
-
-    <!-- Control -->
-    <button id="vision-toggle-btn" onclick="toggleCamera()" style="width:100%;padding:16px;border-radius:20px;border:none;background:#0a84ff;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 22px rgba(10,132,255,0.4);">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-      カメラ起動
-    </button>
-
-    <!-- Tips -->
-    <div class="card" style="background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.05);">
-      <p class="section-label" style="margin-bottom:10px;">使い方</p>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        <div style="display:flex;gap:8px;"><span style="font-size:12px;font-weight:800;color:#0a84ff;flex-shrink:0;">1.</span><p style="font-size:12px;color:var(--t2);">カメラの前に全身が映るよう立つ</p></div>
-        <div style="display:flex;gap:8px;"><span style="font-size:12px;font-weight:800;color:#0a84ff;flex-shrink:0;">2.</span><p style="font-size:12px;color:var(--t2);">スクワットを行うと自動でレップカウント</p></div>
-        <div style="display:flex;gap:8px;"><span style="font-size:12px;font-weight:800;color:#0a84ff;flex-shrink:0;">3.</span><p style="font-size:12px;color:var(--t2);">膝角度・フォームをリアルタイム解析</p></div>
-      </div>
-    </div>
-  </div>
-</div><!-- /screen-vision -->
-
-
-<!-- ==================== SETTINGS ==================== -->
-<div id="screen-settings" class="screen">
-  <div class="page-header">
-    <h1 style="font-size:26px;font-weight:800;letter-spacing:-0.5px;">設定</h1>
-  </div>
-
-  <div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;">
-    <!-- API Keys -->
-    <div class="card">
-      <p style="font-size:15px;font-weight:700;margin-bottom:16px;">API キー</p>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div>
-          <p class="section-label" style="margin-bottom:8px;">OpenAI API Key <span style="color:#30d158;font-size:10px;">(AIコーチ機能)</span></p>
-          <div style="display:flex;gap:8px;">
-            <input id="openai-key-input" type="password" class="settings-input" placeholder="sk-..." style="flex:1;" />
-            <button onclick="saveOpenAIKey()" class="btn-secondary" style="flex-shrink:0;">保存</button>
-          </div>
-          <p style="font-size:11px;color:var(--t3);margin-top:6px;">※ キーはこのデバイスのみに保存されます</p>
-        </div>
-        <div>
-          <p class="section-label" style="margin-bottom:8px;">YouTube API Key <span style="color:var(--t3);font-size:10px;">(オプション)</span></p>
-          <div style="display:flex;gap:8px;">
-            <input id="yt-key-input" type="password" class="settings-input" placeholder="AIza..." style="flex:1;" />
-            <button onclick="saveYTKey()" class="btn-secondary" style="flex-shrink:0;">保存</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- App info -->
-    <div class="card">
-      <p style="font-size:15px;font-weight:700;margin-bottom:14px;">アプリ情報</p>
-      <div class="settings-row">
-        <span style="font-size:14px;color:var(--t2);">バージョン</span>
-        <span style="font-size:14px;font-weight:600;">2.0.0</span>
-      </div>
-      <div class="settings-row">
-        <span style="font-size:14px;color:var(--t2);">データ保存先</span>
-        <span style="font-size:13px;color:var(--t3);">このデバイス</span>
-      </div>
-      <div class="settings-row" style="border-bottom:none;">
-        <span style="font-size:14px;color:var(--t2);">総セッション数</span>
-        <span id="settings-session-count" style="font-size:14px;font-weight:600;color:#0a84ff;">0回</span>
-      </div>
-    </div>
-
-    <!-- Danger zone -->
-    <div class="card" style="border-color:rgba(255,69,58,0.2);">
-      <p style="font-size:15px;font-weight:700;margin-bottom:14px;color:var(--red);">データ管理</p>
-      <button onclick="exportData()" class="btn-secondary" style="width:100%;margin-bottom:10px;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        データをエクスポート (JSON)
-      </button>
-      <button onclick="confirmClearData()" class="btn-danger" style="width:100%;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-        すべてのデータを削除
-      </button>
-    </div>
-
-    <!-- PWA Install hint -->
-    <div class="card" style="border-color:rgba(10,132,255,0.2);background:rgba(10,132,255,0.05);">
-      <p style="font-size:15px;font-weight:700;margin-bottom:10px;">📱 ホーム画面に追加</p>
-      <p style="font-size:13px;color:var(--t2);line-height:1.7;">
-        <strong style="color:#fff;">iPhone:</strong> Safari → 共有 → ホーム画面に追加<br>
-        <strong style="color:#fff;">Android:</strong> Chrome → メニュー → ホーム画面に追加
-      </p>
-    </div>
-  </div>
-</div><!-- /screen-settings -->
-
-
-<!-- ==================== BOTTOM NAV ==================== -->
-<nav id="bottom-nav">
-  <div class="nav-inner">
-    <button class="nav-btn active" id="nav-home" onclick="navigate('home')">
-      <div class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-      <span>ホーム</span>
-    </button>
-    <button class="nav-btn" id="nav-workout" onclick="navigate('workout')">
-      <div class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg></div>
-      <span>記録</span>
-    </button>
-    <button class="nav-btn" id="nav-vision" onclick="navigate('vision')">
-      <div class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
-      <span>AI解析</span>
-    </button>
-    <button class="nav-btn" id="nav-history" onclick="navigate('history')">
-      <div class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-      <span>履歴</span>
-    </button>
-    <button class="nav-btn" id="nav-settings" onclick="navigate('settings')">
-      <div class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-      <span>設定</span>
-    </button>
-  </div>
-</nav>
-
-<!-- ==================== EXERCISE PICKER MODAL ==================== -->
-<div id="exercise-picker-modal" class="modal-overlay" style="display:none;" onclick="hideExercisePicker()">
-  <div class="modal-sheet" onclick="event.stopPropagation()">
-    <div style="padding:20px 20px 14px;flex-shrink:0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <h2 style="font-size:18px;font-weight:800;">種目を選択</h2>
-        <button class="btn-ghost" onclick="hideExercisePicker()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <input id="exercise-search" type="text" placeholder="種目名を検索..."
-        style="width:100%;padding:12px 16px;border-radius:14px;font-size:15px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#fff;outline:none;"
-        oninput="filterExercises(this.value)" />
-    </div>
-    <div class="modal-scroll" id="exercise-list"></div>
   </div>
 </div>
 
-<!-- ==================== TOAST ==================== -->
-<div id="toast" style="position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,0.95);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 20px;font-size:14px;font-weight:600;color:#fff;opacity:0;transition:all 0.3s;pointer-events:none;z-index:300;backdrop-filter:blur(16px);white-space:nowrap;max-width:90vw;text-align:center;"></div>
+<!-- WORKOUT -->
+<div id="sc-workout" class="screen">
+  <div style="position:sticky;top:0;z-index:40;background:rgba(0,0,0,.93);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.07);padding:calc(var(--st) + 42px) 16px 10px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div style="min-width:0;flex:1">
+        <h1 style="font-size:17px;font-weight:800">ワークアウト</h1>
+        <p id="wkvol" style="font-size:10px;margin-top:2px;color:var(--t2);min-height:14px"></p>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;flex-shrink:0">
+        <button id="bcopy" class="btn bs" onclick="cpLast()" style="display:none;font-size:11px;padding:5px 10px">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>前回
+        </button>
+        <button id="bsave" class="btn boi" onclick="saveWk()" style="display:none;font-size:11px;padding:5px 10px">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>保存
+        </button>
+      </div>
+    </div>
+  </div>
+  <div style="padding:10px 16px" id="wkexs"></div>
+  <div style="padding:0 16px 8px">
+    <button onclick="openPk()" class="btn bfw" style="background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.13);color:var(--t2);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>種目を追加
+    </button>
+  </div>
+</div>
 
-</div><!-- /app -->
+<!-- HISTORY -->
+<div id="sc-history" class="screen">
+  <div class="ph" style="padding-bottom:8px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <h1>履歴</h1>
+      <p id="hstcnt" style="font-size:11px;color:var(--t2);margin-top:2px"></p>
+    </div>
+    <div style="display:flex;gap:3px;background:rgba(255,255,255,.07);border-radius:8px;padding:3px">
+      <button id="hbtcal" onclick="setHTab('cal')" style="padding:4px 10px;border-radius:6px;border:none;cursor:pointer;font-size:10px;font-weight:700;background:#0a84ff;color:#fff">カレンダー</button>
+      <button id="hbtlist" onclick="setHTab('list')" style="padding:4px 10px;border-radius:6px;border:none;cursor:pointer;font-size:10px;font-weight:700;background:none;color:var(--t2)">リスト</button>
+    </div>
+  </div>
 
-<!-- ==================== SERVICE WORKER REGISTRATION ==================== -->
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  });
-}
-</script>
+  <div id="hvcal" style="padding:0 16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <button onclick="cmov(-1)" class="btn bgh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <p id="caltitle" style="font-size:12px;font-weight:700"></p>
+      <button onclick="cmov(1)" class="btn bgh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="cgrid" id="calh"></div>
+    <div class="cgrid" id="calg" style="margin-top:3px"></div>
+    <div id="caldet" style="margin-top:10px"></div>
+  </div>
 
-<!-- ==================== MEDIAPIPE CDN ==================== -->
+  <div id="hvlist" style="display:none;padding:0 16px">
+    <div id="hstats" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px;display:none"></div>
+    <div id="hstlist" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div id="hstempty" style="display:none;text-align:center;padding:44px 0"><p style="font-size:12px;color:var(--t3)">まだ記録がありません</p></div>
+  </div>
+</div>
+
+<!-- VISION -->
+<div id="sc-vision" class="screen">
+  <div class="ph" style="padding-bottom:10px">
+    <h1>フォーム解析</h1>
+    <p style="font-size:11px;color:var(--t2);margin-top:2px">リアルタイム姿勢・レップカウント</p>
+  </div>
+  <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
+    <div id="vwrap">
+      <video id="vvid" playsinline muted></video>
+      <canvas id="vcvs"></canvas>
+      <div id="vph" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+        <div style="width:52px;height:52px;border-radius:16px;background:rgba(10,132,255,.09);border:1px solid rgba(10,132,255,.18);display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <p style="font-size:12px;font-weight:600">カメラ解析</p>
+        <p style="font-size:10px;color:var(--t2);text-align:center;line-height:1.6">スクワットのフォームと<br>レップ数を自動計測</p>
+      </div>
+      <div id="verr" style="display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 20px;text-align:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff453a" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p id="verrmsg" style="font-size:11px;color:var(--t2)"></p>
+      </div>
+      <div id="vangle" style="display:none;position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.78)">
+        <p style="font-size:10px;font-weight:700;color:#0a84ff">膝 <span id="vangv">-</span>°</p>
+      </div>
+    </div>
+
+    <div id="vfb" class="card" style="padding:10px 12px;border-color:rgba(255,255,255,.1)">
+      <p id="vfbt" style="font-size:12px;font-weight:600;color:var(--t2)">カメラを起動してください</p>
+    </div>
+
+    <div id="vcnts" style="display:none;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="card" style="text-align:center;padding:14px">
+        <p id="vreps" style="font-size:36px;font-weight:800;color:#0a84ff;line-height:1">0</p>
+        <p class="sl" style="margin-top:4px">REPS</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px">
+        <p id="vphase" style="font-size:24px;font-weight:800;color:var(--g);line-height:1;margin-top:4px">—</p>
+        <p class="sl" style="margin-top:4px">PHASE</p>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:5px">
+      <div id="mpdot" style="width:6px;height:6px;border-radius:50%;background:var(--y);flex-shrink:0"></div>
+      <p id="mptxt" style="font-size:10px;color:var(--t3)">MediaPipe 読み込み中...</p>
+    </div>
+
+    <button id="vcbtn" onclick="togCam()" class="btn bp bfw" style="font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>カメラ起動
+    </button>
+
+    <div class="card" style="background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.05);padding:10px 12px">
+      <p class="sl" style="margin-bottom:6px">使い方</p>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div style="display:flex;gap:5px"><span style="font-size:10px;font-weight:800;color:#0a84ff;flex-shrink:0">1.</span><p style="font-size:10px;color:var(--t2)">全身が映るよう立つ</p></div>
+        <div style="display:flex;gap:5px"><span style="font-size:10px;font-weight:800;color:#0a84ff;flex-shrink:0">2.</span><p style="font-size:10px;color:var(--t2)">スクワットで自動カウント</p></div>
+        <div style="display:flex;gap:5px"><span style="font-size:10px;font-weight:800;color:#0a84ff;flex-shrink:0">3.</span><p style="font-size:10px;color:var(--t2)">膝角度・フォームをリアルタイム解析</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="sc-settings" class="screen">
+  <div class="ph"><h1>設定</h1></div>
+  <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
+    <div class="card">
+      <p style="font-size:12px;font-weight:700;margin-bottom:10px">API キー</p>
+      <p class="sl" style="margin-bottom:5px">Gemini API Key <span style="color:var(--g);font-size:8px">（無料）AIコーチ</span></p>
+      <div style="display:flex;gap:5px">
+        <input id="gemkey" type="password" class="inp" placeholder="AIza..." style="flex:1"/>
+        <button onclick="svGem()" class="btn bs" style="flex-shrink:0">保存</button>
+      </div>
+      <p style="font-size:10px;color:var(--t3);margin-top:4px">このデバイスのみに保存されます</p>
+    </div>
+
+    <div class="card">
+      <p style="font-size:12px;font-weight:700;margin-bottom:10px">アプリ情報</p>
+      <div class="sfr"><span style="font-size:12px;color:var(--t2)">バージョン</span><span style="font-size:12px;font-weight:600">3.1.0</span></div>
+      <div class="sfr"><span style="font-size:12px;color:var(--t2)">データ保存</span><span style="font-size:11px;color:var(--t3)">このデバイス</span></div>
+      <div class="sfr" style="border:none"><span style="font-size:12px;color:var(--t2)">総セッション数</span><span id="cfgcnt" style="font-size:12px;font-weight:600;color:#0a84ff">0回</span></div>
+    </div>
+
+    <div class="card" style="border-color:rgba(255,69,58,.16)">
+      <p style="font-size:12px;font-weight:700;color:var(--r);margin-bottom:10px">データ管理</p>
+      <button onclick="expData()" class="btn bs bfw" style="margin-bottom:6px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>エクスポート (JSON)
+      </button>
+      <button onclick="impData()" class="btn bs bfw" style="margin-bottom:6px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>インポート (JSON)
+      </button>
+      <input id="impfile" type="file" accept=".json" style="display:none" onchange="hdImp(event)"/>
+      <button onclick="clrData()" class="btn bd bfw">全データ削除</button>
+    </div>
+
+    <div class="card" style="border-color:rgba(10,132,255,.16);background:rgba(10,132,255,.04)">
+      <p style="font-size:12px;font-weight:700;margin-bottom:6px">📱 ホーム画面に追加</p>
+      <p style="font-size:11px;color:var(--t2);line-height:1.7">
+        <strong style="color:#fff">iPhone:</strong> Safari → 共有 → ホーム画面に追加<br>
+        <strong style="color:#fff">Android:</strong> Chrome → メニュー → ホーム画面に追加
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="bnav">
+  <div class="bni">
+    <button class="nb on" id="nb-home" onclick="nav('home')"><div class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>ホーム</span></button>
+    <button class="nb" id="nb-workout" onclick="nav('workout')"><div class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg></div><span>記録</span></button>
+    <button class="nb" id="nb-history" onclick="nav('history')"><div class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span>カレンダー</span></button>
+    <button class="nb" id="nb-vision" onclick="nav('vision')"><div class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><span>AI解析</span></button>
+    <button class="nb" id="nb-settings" onclick="nav('settings')"><div class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><span>設定</span></button>
+  </div>
+</nav>
+
+<!-- EXERCISE PICKER -->
+<div id="mopk" class="mo" onclick="closePk()">
+  <div class="ms" onclick="event.stopPropagation()" style="max-height:86vh">
+    <div class="msh">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <p style="font-size:14px;font-weight:800">種目を選択</p>
+        <button class="btn bgh" onclick="closePk()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <input id="pksrch" type="text" class="inp" placeholder="種目名・部位で検索..." oninput="filtPk(this.value)" style="margin-bottom:8px"/>
+      <div class="ctabs" id="pkcats"></div>
+    </div>
+    <div class="msb" id="pklist"></div>
+  </div>
+</div>
+
+<!-- SAVE CONFIRM TOAST (non-blocking) -->
+<div id="toast"></div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
-
-<!-- ==================== APP LOGIC ==================== -->
 <script>
 'use strict';
-
-/* =============================================
-   STORAGE
-   ============================================= */
-const DB = {
-  get(k, fb=null) { try { const v=localStorage.getItem(k); return v?JSON.parse(v):fb; } catch { return fb; } },
-  set(k,v)        { try { localStorage.setItem(k,JSON.stringify(v)); } catch {} },
-  del(k)          { try { localStorage.removeItem(k); } catch {} },
+/* ── STORAGE ───────────────────────────── */
+const DB={
+  get(k,fb=null){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+  del(k){try{localStorage.removeItem(k)}catch{}},
 };
+const K={SS:'nl3s',ADV:'nl3a',GEM:'nl3g'};
+const gSS=()=>DB.get(K.SS,[]);
+const svSS=s=>DB.set(K.SS,s);
+const addSS=s=>{const ss=gSS();ss.unshift(s);svSS(ss)};
+const delSS=id=>svSS(gSS().filter(s=>s.id!==id));
+const uid=()=>Date.now()+'_'+Math.random().toString(36).slice(2,6);
+const vol=s=>(s.exercises||[]).reduce((t,ex)=>t+ex.sets.reduce((st,set)=>st+set.weight*set.reps,0),0);
+const fv=v=>v>999?`${(v/1000).toFixed(1)}t`:`${Math.round(v)}kg`;
+const rec=d=>{if(!d)return 100;const h=(Date.now()-new Date(d).getTime())/3600000;return Math.min(100,Math.round(h/48*100))};
+const hrs=d=>{if(!d)return 999;return Math.round((Date.now()-new Date(d).getTime())/3600000)};
 
-const KEYS = { SESSIONS:'nl_sessions', ADVICE:'nl_advice', OPENAI:'nl_openai_key', YT:'nl_yt_key' };
-
-function getSessions()      { return DB.get(KEYS.SESSIONS, []); }
-function saveSessions(s)    { DB.set(KEYS.SESSIONS, s); }
-function addSession(s)      { const ss=getSessions(); ss.unshift(s); saveSessions(ss); }
-function deleteSession(id)  { saveSessions(getSessions().filter(s=>s.id!==id)); }
-
-function uid() { return Date.now()+'_'+Math.random().toString(36).slice(2,7); }
-function calcVol(s) {
-  return (s.exercises||[]).reduce((t,ex)=>t+ex.sets.reduce((st,set)=>st+set.weight*set.reps,0),0);
-}
-function recoveryScore(dateStr) {
-  if(!dateStr) return 100;
-  const h=(Date.now()-new Date(dateStr).getTime())/3600000;
-  return Math.min(100,Math.round(h/48*100));
-}
-function hoursSince(dateStr) {
-  if(!dateStr) return 999;
-  return Math.round((Date.now()-new Date(dateStr).getTime())/3600000);
-}
-function fmtVol(v) {
-  return v>999?`${(v/1000).toFixed(1)}t`:`${Math.round(v)}kg`;
+/* ── TOAST ─────────────────────────────── */
+let _tt=null;
+function toast(m,c='#fff'){
+  const t=document.getElementById('toast');t.textContent=m;t.style.color=c;
+  t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  if(_tt)clearTimeout(_tt);_tt=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(8px)'},2200);
 }
 
-/* =============================================
-   NAVIGATION
-   ============================================= */
-let currentScreen = 'home';
-const SCREENS = ['home','workout','history','vision','settings'];
-
-function navigate(name) {
-  SCREENS.forEach(s=>{
-    document.getElementById('screen-'+s)?.classList.remove('active');
-    const nb=document.getElementById('nav-'+s);
-    if(nb) nb.classList.remove('active');
+/* ── NAV ───────────────────────────────── */
+const SCRS=['home','workout','history','vision','settings'];
+function nav(name){
+  SCRS.forEach(s=>{
+    document.getElementById('sc-'+s)?.classList.remove('active');
+    const b=document.getElementById('nb-'+s);if(b)b.classList.remove('on');
   });
-  const scr=document.getElementById('screen-'+name);
-  if(scr) { scr.classList.add('active'); scr.scrollTop=0; }
-  const nb=document.getElementById('nav-'+name);
-  if(nb) nb.classList.add('active');
-  currentScreen=name;
-  if(name==='home')     renderHome();
-  if(name==='history')  renderHistory();
-  if(name==='workout')  initWorkout();
-  if(name==='settings') renderSettings();
+  const sc=document.getElementById('sc-'+name);if(sc)sc.classList.add('active');
+  const b=document.getElementById('nb-'+name);if(b)b.classList.add('on');
+  window.scrollTo(0,0);
+  if(name==='home')rHome();
+  if(name==='history')rHist();
+  if(name==='workout')rWk();
+  if(name==='settings')rSet();
 }
 
-/* =============================================
-   TOAST
-   ============================================= */
-let toastTimer=null;
-function showToast(msg, color='#fff') {
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.style.color=color;
-  t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)';
-  if(toastTimer) clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(10px)';},2400);
-}
+/* ── HOME ──────────────────────────────── */
+function rHome(){
+  const ss=gSS(),last=ss[0]||null;
+  const sc=rec(last?.date||null),hs=hrs(last?.date||null);
+  const $=id=>document.getElementById(id);
 
-/* =============================================
-   DASHBOARD
-   ============================================= */
-function renderHome() {
-  const sessions = getSessions();
-  const last = sessions[0]||null;
-  const score = recoveryScore(last?.date||null);
-  const hs = hoursSince(last?.date||null);
+  $('hdate').textContent=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});
 
-  // Date label
-  const $date = document.getElementById('dash-date');
-  if($date) $date.textContent = new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});
-
-  // Recovery ring
-  const arc = document.getElementById('recovery-arc2');
-  const scoreEl = document.getElementById('recovery-score-num');
-  const lblEl   = document.getElementById('recovery-score-lbl');
-  const pctEl   = document.getElementById('recovery-pct');
-  const txtEl   = document.getElementById('last-session-text');
-  if(arc) {
-    const FULL=2*Math.PI*46; // r=46
-    const color = score>=80?'#30d158':score>=50?'#0a84ff':score>=30?'#ffd60a':'#ff453a';
-    arc.style.stroke=color;
-    arc.style.filter=`drop-shadow(0 0 7px ${color}80)`;
-    setTimeout(()=>{ arc.style.strokeDashoffset=FULL-(score/100)*FULL; },100);
-    const lbl = score>=80?'READY':score>=50?'GOOD':score>=30?'LOW':'REST';
-    if(scoreEl) { scoreEl.textContent=score; scoreEl.style.color=color; }
-    if(lblEl)   { lblEl.textContent=lbl; }
-    if(pctEl)   pctEl.innerHTML=`${score}<span style="font-size:16px;font-weight:400;margin-left:3px;color:rgba(255,255,255,0.5)">%</span>`;
-  }
-  if(txtEl) {
-    if(!last) txtEl.textContent='まだ記録がありません';
-    else if(hs<1) txtEl.textContent='たった今トレーニング完了';
-    else if(hs<24) txtEl.textContent=`${hs}時間前にトレーニング`;
-    else txtEl.textContent=`${Math.floor(hs/24)}日前にトレーニング`;
+  const arc=$('rarc'),rn=$('rnum'),rl=$('rlbl');
+  if(arc){
+    const F=2*Math.PI*31,col=sc>=80?'#30d158':sc>=50?'#0a84ff':sc>=30?'#ffd60a':'#ff453a';
+    arc.style.stroke=col;arc.style.filter=`drop-shadow(0 0 4px ${col}80)`;
+    setTimeout(()=>{arc.style.strokeDashoffset=F-(sc/100)*F},80);
+    if(rn){rn.textContent=sc;rn.style.color=col}
+    if(rl)rl.textContent=sc>=80?'READY':sc>=50?'GOOD':sc>=30?'LOW':'REST';
   }
 
-  // Stats
-  const weekSess = sessions.filter(s=>{
-    const d=new Date(s.date), w=new Date(Date.now()-7*86400000);
-    return d>=w;
-  });
-  const $w=document.getElementById('stat-week'), $t=document.getElementById('stat-total');
-  const $v=document.getElementById('stat-vol'), $vu=document.getElementById('stat-vol-unit');
-  if($w) $w.innerHTML=`${weekSess.length}<span style="font-size:11px;font-weight:400;margin-left:2px;color:var(--t3)">回</span>`;
-  if($t) $t.innerHTML=`${sessions.length}<span style="font-size:11px;font-weight:400;margin-left:2px;color:var(--t3)">回</span>`;
-  const lastVol = last?calcVol(last):0;
-  if($v) $v.textContent = lastVol>999?(lastVol/1000).toFixed(1):Math.round(lastVol);
-  if($vu) $vu.textContent = lastVol>999?'t':'kg';
+  const st=$('hsince');
+  if(st)st.textContent=!last?'まだ記録なし':hs<1?'たった今完了':hs<24?`${hs}時間前に実施`:`${Math.floor(hs/24)}日前に実施`;
 
-  // Volume chart
-  const chartData = sessions.slice(0,7).reverse();
-  const chartWrap = document.getElementById('vol-chart-wrap');
-  const chart = document.getElementById('vol-chart');
-  if(chartData.length>=2 && chart && chartWrap) {
-    chartWrap.style.display='block';
-    const vols = chartData.map(s=>calcVol(s));
-    const maxV = Math.max(...vols,1);
-    chart.innerHTML = vols.map((v,i)=>{
-      const h=Math.max(8,Math.round((v/maxV)*60));
-      const colors=['#0a84ff','#30d158','#ffd60a','#ff9f0a','#ff453a','#bf5af2','#64d2ff'];
-      const c=colors[i%colors.length];
-      return `<div title="${Math.round(v).toLocaleString()}kg" style="flex:1;background:${c};border-radius:6px 6px 0 0;min-width:8px;height:${h}px;opacity:0.8;transition:height 1s cubic-bezier(0.34,1.56,0.64,1);"></div>`;
+  const wk=ss.filter(s=>new Date(s.date)>=new Date(Date.now()-7*86400000));
+  $('sw').textContent=wk.length;$('st').textContent=ss.length;
+  const lv=last?vol(last):0;
+  $('sv').textContent=last?fv(lv):'-';
+
+  const hl=$('hlist'),rw=$('hrecent'),em=$('hempty');
+  if(ss.length===0){if(rw)rw.style.display='none';if(em)em.style.display='flex';}
+  else{
+    if(rw)rw.style.display='block';if(em)em.style.display='none';
+    if(hl)hl.innerHTML=ss.slice(0,3).map(s=>{
+      const nm=s.exercises.slice(0,2).map(e=>e.exerciseName).join('・')+(s.exercises.length>2?` +${s.exercises.length-2}`:'');
+      const dt=new Date(s.date).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'});
+      return `<button onclick="nav('history')" style="width:100%;text-align:left;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--cb);border-radius:11px;padding:9px 11px;cursor:pointer;color:#fff">
+        <div style="width:30px;height:30px;border-radius:8px;flex-shrink:0;background:rgba(10,132,255,.1);display:flex;align-items:center;justify-content:center">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <p style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nm}</p>
+          <p style="font-size:10px;margin-top:1px;color:var(--t2)">${dt} · ${s.exercises.length}種目 · ${fv(vol(s))}</p>
+        </div>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>`;
     }).join('');
-  } else if(chartWrap) chartWrap.style.display='none';
-
-  // Recent sessions
-  const recentWrap = document.getElementById('recent-wrap');
-  const recentList = document.getElementById('recent-list');
-  const emptyState = document.getElementById('empty-state');
-  if(sessions.length===0) {
-    if(recentWrap) recentWrap.style.display='none';
-    if(emptyState) emptyState.style.display='flex';
-  } else {
-    if(recentWrap) recentWrap.style.display='block';
-    if(emptyState) emptyState.style.display='none';
-    if(recentList) {
-      recentList.innerHTML = sessions.slice(0,3).map(s=>{
-        const exNames = s.exercises.slice(0,2).map(e=>e.exerciseName).join('・');
-        const more = s.exercises.length>2?` +${s.exercises.length-2}`:'';
-        const vol = Math.round(calcVol(s));
-        const d = new Date(s.date).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'});
-        return `<button onclick="navigate('history')" style="width:100%;text-align:left;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:14px 16px;cursor:pointer;color:#fff;transition:background 0.2s;">
-          <div style="width:40px;height:40px;border-radius:12px;flex-shrink:0;background:rgba(10,132,255,0.12);display:flex;align-items:center;justify-content:center;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
-          </div>
-          <div style="flex:1;min-width:0;">
-            <p style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${exNames}${more}</p>
-            <p style="font-size:12px;margin-top:2px;color:var(--t2);">${d} · ${s.exercises.length}種目 · ${vol.toLocaleString()}kg</p>
-          </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>`;
-      }).join('');
-    }
   }
-
-  // AI advice
-  fetchAIAdvice(false);
+  fetchAdv(false);
 }
 
-/* =============================================
-   AI ADVICE
-   ============================================= */
-let aiLoading=false;
-async function fetchAIAdvice(force=false) {
-  if(!force) {
-    const cached=DB.get(KEYS.ADVICE);
-    if(cached) {
-      const age=(Date.now()-new Date(cached.at).getTime())/3600000;
-      if(age<1) { renderAdvice(cached.text, cached.at); return; }
-    }
+/* ── AI ADVICE (Gemini) ────────────────── */
+let _ail=false;
+async function fetchAdv(force=false){
+  if(!force){const c=DB.get(K.ADV);if(c&&(Date.now()-new Date(c.at).getTime())/3600000<1){rAdv(c.text);return;}}
+  if(_ail)return;_ail=true;
+  const ic=document.getElementById('aispin');if(ic)ic.style.animation='spin 1s linear infinite';
+  const b=document.getElementById('aibody');if(b)b.innerHTML='<div class="sk" style="height:10px;width:100%;margin-bottom:4px"></div><div class="sk" style="height:10px;width:60%"></div>';
+  const key=DB.get(K.GEM,'');
+  if(!key){
+    await new Promise(r=>setTimeout(r,280));
+    const ss=gSS();const mocks=['前回より2.5kg重くする。その積み重ねが体を変える。','今日の努力が3ヶ月後の体をつくる。','超回復のゴールデンタイム。今日こそベストを出せ。','昨日の自分を超えろ。それだけが成長だ。','ボリューム至上主義。今日も上を目指せ。'];
+    const txt=mocks[ss.length%mocks.length];DB.set(K.ADV,{text:txt,at:new Date().toISOString()});rAdv(txt);
+    _ail=false;if(ic)ic.style.animation='';return;
   }
-  if(aiLoading) return;
-  aiLoading=true;
-
-  const icon=document.getElementById('ai-refresh-icon');
-  if(icon) icon.style.animation='spin 1s linear infinite';
-
-  renderAdviceLoading();
-
-  const apiKey=DB.get(KEYS.OPENAI,'');
-  if(!apiKey || apiKey==='your_key_here') {
-    await new Promise(r=>setTimeout(r,600));
-    const mocks=['前回より5kgでも重くする。その一歩が筋肉を変える。','今日の努力が、3ヶ月後の体をつくる。迷わず追い込め。','超回復のゴールデンタイム。今日こそベストパフォーマンスを。','昨日の自分を超えることだけを考えろ。それが成長だ。','プログレッシブオーバーロード。毎回少しずつ上を目指せ。','筋肉は裏切らない。記録を積み上げ続けろ。'];
-    const sessions=getSessions();
-    const txt=mocks[sessions.length%mocks.length];
-    const now=new Date().toISOString();
-    DB.set(KEYS.ADVICE,{text:txt,at:now});
-    renderAdvice(txt,now);
-    aiLoading=false;
-    if(icon) icon.style.animation='';
-    return;
-  }
-
-  try {
-    const sessions=getSessions().slice(0,5);
-    const summary=sessions.map((s,i)=>{
-      const v=calcVol(s);
-      return `Session ${i+1} (${new Date(s.date).toLocaleDateString('ja-JP')}): ${s.exercises.map(e=>e.exerciseName).join(', ')} - Vol:${Math.round(v)}kg`;
-    }).join('\n');
-
-    const res=await fetch('https://api.openai.com/v1/chat/completions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},
-      body:JSON.stringify({
-        model:'gpt-4o',
-        max_tokens:150,
-        messages:[
-          {role:'system',content:'あなたは世界最高峰のパーソナルトレーナーです。ユーザーのトレーニング記録を分析し、具体的でmotivatingなアドバイスを日本語で60〜100文字で返してください。'},
-          {role:'user',content:`直近の記録:\n${summary||'まだなし'}\n\n今日のアドバイスを一言で。`}
-        ]
-      })
+  try{
+    const ss=gSS().slice(0,4);
+    const smry=ss.map((s,i)=>`${i+1}. ${new Date(s.date).toLocaleDateString('ja-JP')}: ${s.exercises.map(e=>e.exerciseName).join(',')} Vol:${Math.round(vol(s))}kg`).join('\n');
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:`パーソナルトレーナーとして以下の記録を見てmotivatingなアドバイスを日本語60字以内で一言。\n${smry||'初回'}`}]}]})
     });
-    const data=await res.json();
-    const txt=data.choices?.[0]?.message?.content||'今日も限界を超えろ。';
-    const now=new Date().toISOString();
-    DB.set(KEYS.ADVICE,{text:txt,at:now});
-    renderAdvice(txt,now);
-  } catch {
-    renderAdvice('ネットワークエラー。それでも今日のトレーニングは続けろ。',new Date().toISOString());
-  }
-  aiLoading=false;
-  if(icon) icon.style.animation='';
+    const d=await res.json();const txt=d.candidates?.[0]?.content?.parts?.[0]?.text||'今日も追い込め。';
+    DB.set(K.ADV,{text:txt,at:new Date().toISOString()});rAdv(txt);
+  }catch{rAdv('記録を積み上げ続けろ。');}
+  _ail=false;if(ic)ic.style.animation='';
 }
+function rAdv(t){const b=document.getElementById('aibody');if(b)b.innerHTML=`<p style="font-size:11px;color:rgba(255,255,255,.88);line-height:1.6">${t}</p>`;}
 
-function renderAdviceLoading() {
-  const el=document.getElementById('ai-advice-content');
-  if(el) el.innerHTML=`<div class="shimmer" style="height:14px;width:100%;margin-bottom:8px;"></div><div class="shimmer" style="height:14px;width:72%;"></div>`;
-  const t=document.getElementById('ai-advice-time');
-  if(t) t.style.display='none';
-}
-function renderAdvice(text, at) {
-  const el=document.getElementById('ai-advice-content');
-  if(el) el.innerHTML=`<p style="font-size:14px;font-weight:500;line-height:1.65;color:rgba(255,255,255,0.9);">${text}</p>`;
-  const t=document.getElementById('ai-advice-time');
-  if(t) {
-    t.style.display='block';
-    t.textContent=new Date(at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';
-  }
-}
-
-/* =============================================
-   EXERCISE PRESETS
-   ============================================= */
-const PRESETS=[
-  {id:'bench',name:'ベンチプレス',cat:'胸',muscles:'大胸筋・上腕三頭筋',yt:'ベンチプレス フォーム 解説'},
-  {id:'squat',name:'スクワット',cat:'脚',muscles:'大腿四頭筋・大臀筋',yt:'スクワット フォーム 解説'},
-  {id:'deadlift',name:'デッドリフト',cat:'背中',muscles:'脊柱起立筋・ハムストリング',yt:'デッドリフト フォーム 解説'},
-  {id:'pullup',name:'懸垂',cat:'背中',muscles:'広背筋・上腕二頭筋',yt:'懸垂 チンニング フォーム'},
-  {id:'ohp',name:'オーバーヘッドプレス',cat:'肩',muscles:'三角筋・上腕三頭筋',yt:'ショルダープレス フォーム 解説'},
-  {id:'row',name:'バーベルロウ',cat:'背中',muscles:'広背筋・菱形筋',yt:'バーベルロウ フォーム 解説'},
-  {id:'incline',name:'インクラインプレス',cat:'胸',muscles:'大胸筋上部・三角筋',yt:'インクラインベンチプレス フォーム'},
-  {id:'leg_press',name:'レッグプレス',cat:'脚',muscles:'大腿四頭筋・大臀筋',yt:'レッグプレス フォーム 解説'},
-  {id:'curl',name:'ダンベルカール',cat:'腕',muscles:'上腕二頭筋',yt:'ダンベルカール フォーム'},
-  {id:'pushdown',name:'トライセップスプッシュダウン',cat:'腕',muscles:'上腕三頭筋',yt:'トライセップスプッシュダウン フォーム'},
-  {id:'lunge',name:'ランジ',cat:'脚',muscles:'大腿四頭筋・大臀筋',yt:'ランジ フォーム 解説'},
-  {id:'rdl',name:'ルーマニアンデッドリフト',cat:'脚',muscles:'ハムストリング・大臀筋',yt:'ルーマニアンデッドリフト フォーム'},
-  {id:'fly',name:'ダンベルフライ',cat:'胸',muscles:'大胸筋',yt:'ダンベルフライ フォーム'},
-  {id:'lateral',name:'サイドレイズ',cat:'肩',muscles:'三角筋中部',yt:'サイドレイズ フォーム'},
-  {id:'plank',name:'プランク',cat:'体幹',muscles:'腹横筋・脊柱起立筋',yt:'プランク 正しいフォーム'},
-  {id:'pulldown',name:'ラットプルダウン',cat:'背中',muscles:'広背筋・上腕二頭筋',yt:'ラットプルダウン フォーム 解説'},
-  {id:'cable_row',name:'ケーブルロウ',cat:'背中',muscles:'広背筋・菱形筋',yt:'ケーブルロウ フォーム'},
-  {id:'dip',name:'ディップス',cat:'胸',muscles:'大胸筋・上腕三頭筋',yt:'ディップス フォーム 解説'},
-  {id:'hipcircle',name:'ヒップスラスト',cat:'脚',muscles:'大臀筋・ハムストリング',yt:'ヒップスラスト フォーム 解説'},
-  {id:'crunch',name:'クランチ',cat:'体幹',muscles:'腹直筋',yt:'クランチ 正しいフォーム'},
+/* ── EXERCISE PRESETS ─────────────────── */
+const CATS=['すべて','胸','背中','肩','腕','脚','体幹','HS(胸)','HS(背中)','HS(肩)','HS(腕)','HS(脚)'];
+const CC={'胸':'#ff9f0a','背中':'#0a84ff','肩':'#bf5af2','腕':'#ff453a','脚':'#30d158','体幹':'#64d2ff',
+  'HS(胸)':'#ff9f0a','HS(背中)':'#0a84ff','HS(肩)':'#bf5af2','HS(腕)':'#ff453a','HS(脚)':'#30d158'};
+const PR=[
+  /* 胸 */
+  {id:'bp',name:'ベンチプレス',cat:'胸',m:'大胸筋・上腕三頭筋',yt:'ベンチプレス フォーム'},
+  {id:'ibp',name:'インクラインベンチプレス',cat:'胸',m:'大胸筋上部',yt:'インクラインベンチプレス フォーム'},
+  {id:'dbp',name:'デクラインベンチプレス',cat:'胸',m:'大胸筋下部',yt:'デクラインベンチプレス フォーム'},
+  {id:'dbfl',name:'ダンベルフライ',cat:'胸',m:'大胸筋',yt:'ダンベルフライ フォーム'},
+  {id:'idbfl',name:'インクラインダンベルフライ',cat:'胸',m:'大胸筋上部',yt:'インクラインダンベルフライ'},
+  {id:'cfl',name:'ケーブルフライ（ミッド）',cat:'胸',m:'大胸筋中部',yt:'ケーブルフライ フォーム'},
+  {id:'cflu',name:'ケーブルフライ（ハイ→ロウ）',cat:'胸',m:'大胸筋下部',yt:'ケーブルクロスオーバー 下'},
+  {id:'cfld',name:'ケーブルフライ（ロウ→ハイ）',cat:'胸',m:'大胸筋上部',yt:'ケーブルクロスオーバー 上'},
+  {id:'dip',name:'ディップス',cat:'胸',m:'大胸筋下部・上腕三頭筋',yt:'ディップス フォーム'},
+  {id:'pec',name:'ペックデック',cat:'胸',m:'大胸筋',yt:'ペックデック フォーム'},
+  {id:'dbcp',name:'ダンベルチェストプレス',cat:'胸',m:'大胸筋',yt:'ダンベルベンチプレス フォーム'},
+  {id:'pushup',name:'プッシュアップ',cat:'胸',m:'大胸筋・上腕三頭筋',yt:'プッシュアップ フォーム'},
+  /* 背中 */
+  {id:'dl',name:'デッドリフト',cat:'背中',m:'脊柱起立筋・ハムストリング',yt:'デッドリフト フォーム'},
+  {id:'pu',name:'懸垂（チンニング）',cat:'背中',m:'広背筋・上腕二頭筋',yt:'懸垂 チンニング フォーム'},
+  {id:'wpu',name:'ワイドグリップ懸垂',cat:'背中',m:'広背筋',yt:'ワイドグリップ懸垂 フォーム'},
+  {id:'brow',name:'バーベルロウ',cat:'背中',m:'広背筋・菱形筋',yt:'バーベルロウ フォーム'},
+  {id:'trow',name:'Tバーロウ',cat:'背中',m:'広背筋・菱形筋',yt:'Tバーロウ フォーム'},
+  {id:'crow',name:'ケーブルロウ（ワイド）',cat:'背中',m:'広背筋上部・菱形筋',yt:'ケーブルロウ フォーム'},
+  {id:'crow2',name:'ケーブルロウ（ナロー）',cat:'背中',m:'広背筋・菱形筋',yt:'ナローグリップケーブルロウ'},
+  {id:'ld',name:'ラットプルダウン（ワイド）',cat:'背中',m:'広背筋',yt:'ラットプルダウン フォーム'},
+  {id:'ld2',name:'ラットプルダウン（ナロー）',cat:'背中',m:'広背筋・大円筋',yt:'ナローラットプルダウン'},
+  {id:'ld3',name:'アンダーグリップラットプルダウン',cat:'背中',m:'広背筋・上腕二頭筋',yt:'リバースグリップラットプルダウン'},
+  {id:'drow',name:'ダンベルロウ（片手）',cat:'背中',m:'広背筋・菱形筋',yt:'ワンハンドダンベルロウ フォーム'},
+  {id:'hyp',name:'バックエクステンション',cat:'背中',m:'脊柱起立筋',yt:'バックエクステンション フォーム'},
+  {id:'goodm',name:'グッドモーニング',cat:'背中',m:'脊柱起立筋・ハムストリング',yt:'グッドモーニング フォーム'},
+  {id:'shr',name:'バーベルシュラッグ',cat:'背中',m:'僧帽筋上部',yt:'バーベルシュラッグ フォーム'},
+  {id:'dshr',name:'ダンベルシュラッグ',cat:'背中',m:'僧帽筋',yt:'ダンベルシュラッグ フォーム'},
+  {id:'facep',name:'フェイスプル',cat:'背中',m:'三角筋後部・僧帽筋',yt:'フェイスプル フォーム'},
+  /* 肩 */
+  {id:'ohp',name:'オーバーヘッドプレス（バーベル）',cat:'肩',m:'三角筋前部・中部',yt:'オーバーヘッドプレス フォーム'},
+  {id:'dohp',name:'ダンベルショルダープレス',cat:'肩',m:'三角筋',yt:'ダンベルショルダープレス'},
+  {id:'arnld',name:'アーノルドプレス',cat:'肩',m:'三角筋全体',yt:'アーノルドプレス フォーム'},
+  {id:'lat',name:'サイドレイズ（ダンベル）',cat:'肩',m:'三角筋中部',yt:'サイドレイズ フォーム'},
+  {id:'clat',name:'ケーブルサイドレイズ',cat:'肩',m:'三角筋中部',yt:'ケーブルサイドレイズ'},
+  {id:'frt',name:'フロントレイズ',cat:'肩',m:'三角筋前部',yt:'フロントレイズ フォーム'},
+  {id:'rev',name:'リアレイズ（ダンベル）',cat:'肩',m:'三角筋後部',yt:'リアレイズ フォーム'},
+  {id:'revp',name:'リアレイズ（ペックデック）',cat:'肩',m:'三角筋後部',yt:'ペックデック リアレイズ'},
+  {id:'uprw',name:'アップライトロウ',cat:'肩',m:'三角筋・僧帽筋',yt:'アップライトロウ フォーム'},
+  /* 腕 */
+  {id:'bcurl',name:'バーベルカール',cat:'腕',m:'上腕二頭筋',yt:'バーベルカール フォーム'},
+  {id:'dcurl',name:'ダンベルカール',cat:'腕',m:'上腕二頭筋',yt:'ダンベルカール フォーム'},
+  {id:'hamcurl',name:'ハンマーカール',cat:'腕',m:'上腕二頭筋・腕橈骨筋',yt:'ハンマーカール フォーム'},
+  {id:'ccurl',name:'ケーブルカール',cat:'腕',m:'上腕二頭筋',yt:'ケーブルカール フォーム'},
+  {id:'concurl',name:'コンセントレーションカール',cat:'腕',m:'上腕二頭筋峰',yt:'コンセントレーションカール'},
+  {id:'incurl',name:'インクラインカール',cat:'腕',m:'上腕二頭筋長頭',yt:'インクラインカール フォーム'},
+  {id:'preacher',name:'プリーチャーカール',cat:'腕',m:'上腕二頭筋短頭',yt:'プリーチャーカール フォーム'},
+  {id:'tpd',name:'プッシュダウン（ロープ）',cat:'腕',m:'上腕三頭筋',yt:'プッシュダウン フォーム'},
+  {id:'tpdst',name:'プッシュダウン（ストレート）',cat:'腕',m:'上腕三頭筋',yt:'ストレートバープッシュダウン'},
+  {id:'skull',name:'スカルクラッシャー',cat:'腕',m:'上腕三頭筋',yt:'スカルクラッシャー フォーム'},
+  {id:'tok',name:'オーバーヘッドトライセップス',cat:'腕',m:'上腕三頭筋長頭',yt:'トライセップスオーバーヘッド'},
+  {id:'kbk',name:'キックバック',cat:'腕',m:'上腕三頭筋',yt:'キックバック フォーム'},
+  {id:'diptri',name:'ベンチディップス',cat:'腕',m:'上腕三頭筋',yt:'ベンチディップス フォーム'},
+  {id:'wristcurl',name:'リストカール',cat:'腕',m:'前腕屈筋群',yt:'リストカール フォーム'},
+  /* 脚 */
+  {id:'sq',name:'バックスクワット',cat:'脚',m:'大腿四頭筋・大臀筋',yt:'スクワット フォーム'},
+  {id:'fsq',name:'フロントスクワット',cat:'脚',m:'大腿四頭筋',yt:'フロントスクワット フォーム'},
+  {id:'bgsq',name:'ブルガリアンスプリットスクワット',cat:'脚',m:'大腿四頭筋・大臀筋',yt:'ブルガリアンスプリットスクワット'},
+  {id:'lp',name:'レッグプレス',cat:'脚',m:'大腿四頭筋・大臀筋',yt:'レッグプレス フォーム'},
+  {id:'lext',name:'レッグエクステンション',cat:'脚',m:'大腿四頭筋',yt:'レッグエクステンション フォーム'},
+  {id:'lcurl',name:'レッグカール（ライイング）',cat:'脚',m:'ハムストリング',yt:'レッグカール フォーム'},
+  {id:'lcurls',name:'レッグカール（シーテッド）',cat:'脚',m:'ハムストリング',yt:'シーテッドレッグカール'},
+  {id:'lcurlst',name:'レッグカール（スタンディング）',cat:'脚',m:'ハムストリング',yt:'スタンディングレッグカール'},
+  {id:'rdl',name:'ルーマニアンデッドリフト',cat:'脚',m:'ハムストリング・大臀筋',yt:'ルーマニアンデッドリフト フォーム'},
+  {id:'lunge',name:'ランジ（バーベル）',cat:'脚',m:'大腿四頭筋・大臀筋',yt:'ランジ フォーム'},
+  {id:'dlunge',name:'ダンベルランジ',cat:'脚',m:'大腿四頭筋・大臀筋',yt:'ダンベルランジ フォーム'},
+  {id:'wlunge',name:'ウォーキングランジ',cat:'脚',m:'大腿四頭筋・大臀筋',yt:'ウォーキングランジ フォーム'},
+  {id:'hip',name:'ヒップスラスト（バーベル）',cat:'脚',m:'大臀筋',yt:'ヒップスラスト フォーム'},
+  {id:'dhip',name:'ヒップスラスト（ダンベル）',cat:'脚',m:'大臀筋',yt:'ダンベルヒップスラスト'},
+  {id:'sumo',name:'スモウデッドリフト',cat:'脚',m:'内転筋・大臀筋',yt:'スモウデッドリフト フォーム'},
+  {id:'calf',name:'カーフレイズ（スタンディング）',cat:'脚',m:'腓腹筋',yt:'カーフレイズ フォーム'},
+  {id:'scalfs',name:'カーフレイズ（シーテッド）',cat:'脚',m:'ヒラメ筋',yt:'シーテッドカーフレイズ'},
+  {id:'habd',name:'ヒップアブダクション',cat:'脚',m:'中臀筋・外転筋',yt:'ヒップアブダクション フォーム'},
+  {id:'hadd',name:'ヒップアダクション',cat:'脚',m:'内転筋',yt:'ヒップアダクション フォーム'},
+  {id:'glute',name:'グルートキックバック',cat:'脚',m:'大臀筋',yt:'グルートキックバック フォーム'},
+  /* 体幹 */
+  {id:'plank',name:'プランク',cat:'体幹',m:'腹横筋・体幹全体',yt:'プランク フォーム'},
+  {id:'spl',name:'サイドプランク',cat:'体幹',m:'腹斜筋',yt:'サイドプランク フォーム'},
+  {id:'cr',name:'クランチ',cat:'体幹',m:'腹直筋',yt:'クランチ フォーム'},
+  {id:'sit',name:'シットアップ',cat:'体幹',m:'腹直筋・腸腰筋',yt:'シットアップ フォーム'},
+  {id:'lgr',name:'レッグレイズ',cat:'体幹',m:'腹直筋下部',yt:'レッグレイズ フォーム'},
+  {id:'rus',name:'ロシアンツイスト',cat:'体幹',m:'腹斜筋',yt:'ロシアンツイスト フォーム'},
+  {id:'abr',name:'アブローラー',cat:'体幹',m:'腹直筋・体幹全体',yt:'アブローラー フォーム'},
+  {id:'hkr',name:'ハンギングニーレイズ',cat:'体幹',m:'腹直筋下部',yt:'ハンギングニーレイズ フォーム'},
+  {id:'hleg',name:'ハンギングレッグレイズ',cat:'体幹',m:'腹直筋',yt:'ハンギングレッグレイズ フォーム'},
+  {id:'cabcr',name:'ケーブルクランチ',cat:'体幹',m:'腹直筋',yt:'ケーブルクランチ フォーム'},
+  /* HS(胸) — Hammer Strength */
+  {id:'hs_cp',name:'HS チェストプレス',cat:'HS(胸)',m:'大胸筋・上腕三頭筋',yt:'Hammer Strength chest press'},
+  {id:'hs_icp',name:'HS インクラインプレス',cat:'HS(胸)',m:'大胸筋上部・三角筋前部',yt:'Hammer Strength incline press'},
+  {id:'hs_dcp',name:'HS デクラインプレス',cat:'HS(胸)',m:'大胸筋下部',yt:'Hammer Strength decline press'},
+  {id:'hs_cf',name:'HS チェストフライ',cat:'HS(胸)',m:'大胸筋',yt:'Hammer Strength chest fly'},
+  {id:'hs_dp',name:'HS ダイアゴナルプレス',cat:'HS(胸)',m:'大胸筋・三角筋',yt:'Hammer Strength diagonal press'},
+  {id:'hs_pec',name:'HS ペックデック',cat:'HS(胸)',m:'大胸筋',yt:'Hammer Strength pec deck'},
+  {id:'hs_lcp',name:'HS ISO ラテラルチェストプレス',cat:'HS(胸)',m:'大胸筋（片側）',yt:'Hammer Strength iso lateral chest press'},
+  /* HS(背中) */
+  {id:'hs_row',name:'HS シーテッドロウ',cat:'HS(背中)',m:'広背筋・菱形筋',yt:'Hammer Strength seated row'},
+  {id:'hs_ld',name:'HS ラットプルダウン',cat:'HS(背中)',m:'広背筋',yt:'Hammer Strength lat pulldown'},
+  {id:'hs_hr',name:'HS ハイロウ',cat:'HS(背中)',m:'広背筋上部',yt:'Hammer Strength high row'},
+  {id:'hs_lr',name:'HS ロウロウ',cat:'HS(背中)',m:'広背筋下部',yt:'Hammer Strength low row'},
+  {id:'hs_ir',name:'HS ISO ロウ',cat:'HS(背中)',m:'広背筋・大円筋',yt:'Hammer Strength iso lateral row'},
+  {id:'hs_ilr',name:'HS ISO ラテラルロウ（片側）',cat:'HS(背中)',m:'広背筋（片側）',yt:'Hammer Strength iso lateral low row'},
+  {id:'hs_mrow',name:'HS マシンロウ',cat:'HS(背中)',m:'広背筋・菱形筋',yt:'Hammer Strength machine row'},
+  {id:'hs_pull',name:'HS ワンアームプルダウン',cat:'HS(背中)',m:'広背筋（片側）',yt:'Hammer Strength one arm pulldown'},
+  {id:'hs_bext',name:'HS バックエクステンション',cat:'HS(背中)',m:'脊柱起立筋',yt:'Hammer Strength back extension'},
+  /* HS(肩) */
+  {id:'hs_sp',name:'HS ショルダープレス',cat:'HS(肩)',m:'三角筋前・中部',yt:'Hammer Strength shoulder press'},
+  {id:'hs_lsp',name:'HS ISO ショルダープレス（片側）',cat:'HS(肩)',m:'三角筋（片側）',yt:'Hammer Strength iso lateral shoulder press'},
+  {id:'hs_lat',name:'HS ラテラルレイズ',cat:'HS(肩)',m:'三角筋中部',yt:'Hammer Strength lateral raise'},
+  /* HS(腕) */
+  {id:'hs_bc',name:'HS バイセップカール',cat:'HS(腕)',m:'上腕二頭筋',yt:'Hammer Strength bicep curl'},
+  {id:'hs_tri',name:'HS トライセップスエクステンション',cat:'HS(腕)',m:'上腕三頭筋',yt:'Hammer Strength triceps extension'},
+  {id:'hs_dip2',name:'HS ディップマシン',cat:'HS(腕)',m:'上腕三頭筋・大胸筋下部',yt:'Hammer Strength dip machine'},
+  /* HS(脚) */
+  {id:'hs_lp',name:'HS レッグプレス',cat:'HS(脚)',m:'大腿四頭筋・大臀筋',yt:'Hammer Strength leg press'},
+  {id:'hs_le',name:'HS レッグエクステンション',cat:'HS(脚)',m:'大腿四頭筋',yt:'Hammer Strength leg extension'},
+  {id:'hs_lc',name:'HS レッグカール（ライイング）',cat:'HS(脚)',m:'ハムストリング',yt:'Hammer Strength lying leg curl'},
+  {id:'hs_slc',name:'HS レッグカール（シーテッド）',cat:'HS(脚)',m:'ハムストリング',yt:'Hammer Strength seated leg curl'},
+  {id:'hs_ha',name:'HS ヒップアブダクション',cat:'HS(脚)',m:'中臀筋・外転筋',yt:'Hammer Strength hip abduction'},
+  {id:'hs_had',name:'HS ヒップアダクション',cat:'HS(脚)',m:'内転筋',yt:'Hammer Strength hip adduction'},
+  {id:'hs_cl',name:'HS シーテッドカーフ',cat:'HS(脚)',m:'ヒラメ筋',yt:'Hammer Strength seated calf'},
+  {id:'hs_scl',name:'HS スタンディングカーフ',cat:'HS(脚)',m:'腓腹筋',yt:'Hammer Strength standing calf'},
+  {id:'hs_sq',name:'HS V-スクワット',cat:'HS(脚)',m:'大腿四頭筋',yt:'Hammer Strength V squat'},
+  {id:'hs_ht',name:'HS ヒップスラスト',cat:'HS(脚)',m:'大臀筋',yt:'Hammer Strength hip thrust'},
+  {id:'hs_glute',name:'HS グルートマシン',cat:'HS(脚)',m:'大臀筋',yt:'Hammer Strength glute machine'},
 ];
 
-/* =============================================
-   WORKOUT
-   ============================================= */
-let workoutExercises=[];
+/* ── WORKOUT ────────────────────────────── */
+let WK=[];
 
-function initWorkout() {
-  workoutExercises=[];
-  renderWorkout();
-  const hasLast=getSessions().length>0;
-  const copyBtn=document.getElementById('copy-last-btn');
-  const finBtn=document.getElementById('finish-btn');
-  if(copyBtn) copyBtn.style.display=hasLast?'inline-flex':'none';
-  if(finBtn) finBtn.style.display='none';
-}
+function rWk(){
+  const c=document.getElementById('wkexs');if(!c)return;
+  const fb=document.getElementById('bsave'),cb=document.getElementById('bcopy');
+  if(fb)fb.style.display=WK.length>0?'inline-flex':'none';
+  if(cb)cb.style.display=(WK.length===0&&gSS().length>0)?'inline-flex':'none';
+  const tv=WK.reduce((t,ex)=>t+ex.sets.reduce((s,set)=>s+set.weight*set.reps,0),0);
+  const vd=document.getElementById('wkvol');if(vd)vd.textContent=tv>0?`ボリューム ${Math.round(tv).toLocaleString()} kg`:'';
 
-function renderWorkout() {
-  const container=document.getElementById('workout-exercises');
-  if(!container) return;
-  const finBtn=document.getElementById('finish-btn');
-  const copyBtn=document.getElementById('copy-last-btn');
-
-  if(finBtn) finBtn.style.display=workoutExercises.length>0?'inline-flex':'none';
-  if(copyBtn) copyBtn.style.display=(workoutExercises.length===0&&getSessions().length>0)?'inline-flex':'none';
-
-  const totalVol=workoutExercises.reduce((t,ex)=>t+ex.sets.reduce((s,set)=>s+set.weight*set.reps,0),0);
-  const vd=document.getElementById('workout-vol-display');
-  if(vd) vd.textContent=totalVol>0?`総ボリューム: ${Math.round(totalVol).toLocaleString()} kg`:'';
-
-  container.innerHTML=workoutExercises.map((ex,ei)=>`
-    <div id="ex-card-${ex.id}" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;margin-bottom:12px;">
-      <div onclick="toggleExercise('${ex.id}')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;">
-        <div style="width:32px;height:32px;border-radius:10px;flex-shrink:0;background:rgba(10,132,255,0.13);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0a84ff;">${ei+1}</div>
-        <div style="flex:1;min-width:0;">
-          <p style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${ex.name}</p>
-          <p style="font-size:12px;margin-top:2px;color:var(--t2);">${ex.sets.length}セット · ${Math.round(ex.sets.reduce((t,s)=>t+s.weight*s.reps,0)).toLocaleString()}kg vol</p>
+  c.innerHTML=WK.map((ex,ei)=>{
+    const ev=ex.sets.reduce((t,s)=>t+s.weight*s.reps,0);
+    return `<div class="exc" id="exc-${ex.id}">
+      <div class="exh" onclick="togEx('${ex.id}')">
+        <div style="width:24px;height:24px;border-radius:7px;flex-shrink:0;background:rgba(10,132,255,.13);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#0a84ff">${ei+1}</div>
+        <div style="flex:1;min-width:0">
+          <p style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ex.name}</p>
+          <p style="font-size:10px;margin-top:1px;color:var(--t2)">${ex.sets.length}セット · ${Math.round(ev).toLocaleString()}kg</p>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button onclick="event.stopPropagation();openYouTube('${ex.yt}')" style="padding:7px;border-radius:10px;background:rgba(255,0,0,0.1);border:none;cursor:pointer;" title="フォーム解説">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff453a" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="#ff453a" stroke="none"/></svg>
+        <div style="display:flex;align-items:center;gap:4px">
+          <button onclick="event.stopPropagation();oYT('${ex.yt}')" style="padding:4px;border-radius:7px;background:rgba(255,0,0,.1);border:none;cursor:pointer" title="解説">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#ff453a"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </button>
-          <button onclick="event.stopPropagation();removeExercise('${ex.id}')" style="padding:7px;border-radius:10px;background:rgba(255,255,255,0.06);border:none;cursor:pointer;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          <button onclick="event.stopPropagation();rmEx('${ex.id}')" style="padding:4px;border-radius:7px;background:rgba(255,255,255,.06);border:none;cursor:pointer">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.5" id="chevron-${ex.id}"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg id="ch-${ex.id}" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.5" style="transition:transform .16s"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
-      <div id="ex-sets-${ex.id}" style="display:none;padding:0 16px 16px;">
-        <div style="height:1px;background:rgba(255,255,255,0.06);margin-bottom:16px;"></div>
+      <div class="exb" id="exb-${ex.id}">
+        <div style="height:1px;background:rgba(255,255,255,.06);margin-bottom:9px"></div>
+        <div class="sr-head">
+          <span class="sl" style="text-align:center;font-size:8px">SET</span>
+          <span class="sl" style="text-align:center;font-size:8px">重量 (kg)</span>
+          <span class="sl" style="text-align:center;font-size:8px">回数</span>
+          <span></span>
+        </div>
         ${ex.sets.map((set,si)=>`
-          <div style="margin-bottom:20px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-              <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);">SET ${si+1}</span>
-              ${ex.sets.length>1?`<button onclick="removeSet('${ex.id}','${set.id}')" style="background:none;border:none;cursor:pointer;padding:4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`:''}
+        <div class="srow">
+          <span style="font-size:10px;text-align:center;color:var(--t3);font-weight:600">${si+1}</span>
+          <div style="display:flex;align-items:center;justify-content:center;gap:3px">
+            <button class="dpm dm" onclick="chgS('${ex.id}','${set.id}','w',-2.5)">−</button>
+            <div class="dbox" id="dw-${set.id}" data-v="${set.weight}" data-s="2.5" data-f="w" data-e="${ex.id}" data-i="${set.id}"
+              onpointerdown="pd(event)" onpointermove="pm(event)" onpointerup="pu(event)" onpointercancel="pu(event)">
+              <span class="dnum" id="dn-w-${set.id}">${set.weight.toFixed(1)}</span>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-around;">
-              ${renderDial(`weight-${ex.id}-${set.id}`, set.weight, 'kg', 0, 500, 2.5, '重量', 1)}
-              <div style="width:1px;height:48px;background:rgba(255,255,255,0.08);"></div>
-              ${renderDial(`reps-${ex.id}-${set.id}`, set.reps, '回', 1, 100, 1, '回数', 0)}
+            <button class="dpm dp" onclick="chgS('${ex.id}','${set.id}','w',2.5)">+</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:3px">
+            <button class="dpm dm" onclick="chgS('${ex.id}','${set.id}','r',-1)">−</button>
+            <div class="dbox" id="dr-${set.id}" data-v="${set.reps}" data-s="1" data-f="r" data-e="${ex.id}" data-i="${set.id}"
+              onpointerdown="pd(event)" onpointermove="pm(event)" onpointerup="pu(event)" onpointercancel="pu(event)">
+              <span class="dnum" id="dn-r-${set.id}">${set.reps}</span>
             </div>
-          </div>`).join('')}
-        <button onclick="addSet('${ex.id}')" style="width:100%;padding:10px;border-radius:14px;border:1px dashed rgba(10,132,255,0.3);background:rgba(10,132,255,0.06);color:#0a84ff;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          セット追加
+            <button class="dpm dp" onclick="chgS('${ex.id}','${set.id}','r',1)">+</button>
+          </div>
+          <button onclick="rmSet('${ex.id}','${set.id}')" style="background:none;border:none;cursor:pointer;padding:2px;opacity:${ex.sets.length>1?1:.2}" ${ex.sets.length<=1?'disabled':''}>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>`).join('')}
+        <button onclick="addSet('${ex.id}')" style="width:100%;padding:7px;margin-top:8px;border-radius:9px;border:1px dashed rgba(10,132,255,.26);background:rgba(10,132,255,.05);color:#0a84ff;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>セット追加
         </button>
       </div>
-    </div>`).join('');
-
-  // Auto-expand last added exercise
-  if(workoutExercises.length>0) {
-    const last=workoutExercises[workoutExercises.length-1];
-    expandExercise(last.id);
-  }
+    </div>`;
+  }).join('');
+  if(WK.length>0)expEx(WK[WK.length-1].id);
 }
 
-function renderDial(id, val, unit, min, max, step, label, decimals) {
-  return `<div class="dial-wrap">
-    <span style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);">${label}</span>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <button class="dial-btn dial-dec" onclick="dialChange('${id}',${-step},${min},${max},${decimals})" onpointerdown="startDialRepeat('${id}',${-step},${min},${max},${decimals})">−</button>
-      <div class="dial-val" id="dial-${id}"
-        data-val="${val}" data-min="${min}" data-max="${max}" data-step="${step}" data-dec="${decimals}"
-        onpointerdown="dialPointerDown(event,'${id}')"
-        onpointermove="dialPointerMove(event,'${id}')"
-        onpointerup="dialPointerUp(event,'${id}')"
-        onpointercancel="dialPointerUp(event,'${id}')">
-        <span class="dial-num" id="dialnum-${id}">${val.toFixed(decimals)}</span>
-        <span class="dial-unit">${unit}</span>
-      </div>
-      <button class="dial-btn dial-inc" onclick="dialChange('${id}',${step},${min},${max},${decimals})" onpointerdown="startDialRepeat('${id}',${step},${min},${max},${decimals})">+</button>
-    </div>
-    <div class="dial-tick">${[4,6,8,6,4].map(h=>`<span style="height:${h}px;"></span>`).join('')}</div>
-  </div>`;
+/* Dial drag */
+const _py={},_pv={},_pd={};
+function pd(e){const el=e.currentTarget;el.setPointerCapture(e.pointerId);_py[e.pointerId]=e.clientY;_pv[e.pointerId]=parseFloat(el.dataset.v);_pd[e.pointerId]=el;}
+function pm(e){
+  const el=_pd[e.pointerId];if(!el)return;
+  const f=el.dataset.f,s=parseFloat(el.dataset.s),eid=el.dataset.e,sid=el.dataset.i;
+  const delta=_py[e.pointerId]-e.clientY,steps=Math.round(delta/4);
+  let nv=parseFloat((_pv[e.pointerId]+steps*s).toFixed(f==='w'?1:0));
+  nv=f==='w'?Math.max(0,Math.min(500,nv)):Math.max(1,Math.min(100,nv));
+  if(parseFloat(el.dataset.v)!==nv){el.dataset.v=nv;const sp=document.getElementById(`dn-${f}-${sid}`);if(sp)sp.textContent=f==='w'?nv.toFixed(1):nv;apS(eid,sid,f,nv);}
+}
+function pu(e){delete _py[e.pointerId];delete _pv[e.pointerId];delete _pd[e.pointerId];}
+
+function chgS(eid,sid,f,d){
+  const el=document.getElementById(`d${f}-${sid}`);if(!el)return;
+  const cur=parseFloat(el.dataset.v);
+  let nv=parseFloat((cur+d).toFixed(f==='w'?1:0));
+  nv=f==='w'?Math.max(0,Math.min(500,nv)):Math.max(1,Math.min(100,nv));
+  el.dataset.v=nv;const sp=document.getElementById(`dn-${f}-${sid}`);if(sp)sp.textContent=f==='w'?nv.toFixed(1):nv;
+  apS(eid,sid,f,nv);
+}
+function apS(eid,sid,f,v){
+  const ex=WK.find(e=>e.id===eid);if(!ex)return;
+  const set=ex.sets.find(s=>s.id===sid);if(!set)return;
+  if(f==='w')set.weight=v;else set.reps=v;
+  const tv=WK.reduce((t,ex2)=>t+ex2.sets.reduce((s,s2)=>s+s2.weight*s2.reps,0),0);
+  const vd=document.getElementById('wkvol');if(vd)vd.textContent=tv>0?`ボリューム ${Math.round(tv).toLocaleString()} kg`:'';
+  const ev=ex.sets.reduce((t,s)=>t+s.weight*s.reps,0);
+  const card=document.getElementById('exc-'+eid);
+  if(card){const sub=card.querySelector('.exh>div:nth-child(2) p:last-child');if(sub)sub.textContent=`${ex.sets.length}セット · ${Math.round(ev).toLocaleString()}kg`;}
 }
 
-// Dial logic
-const dialStartY={}, dialStartVal={}, dialDragging={};
-let dialRepeatTimer=null;
-
-function dialPointerDown(e,id) {
-  const el=document.getElementById('dial-'+id);
-  if(!el) return;
-  e.currentTarget.setPointerCapture(e.pointerId);
-  dialStartY[id]=e.clientY;
-  dialStartVal[id]=parseFloat(el.dataset.val);
-  dialDragging[id]=true;
+function togEx(id){
+  const b=document.getElementById('exb-'+id),ch=document.getElementById('ch-'+id);
+  if(!b)return;
+  if(b.classList.contains('open')){b.classList.remove('open');if(ch)ch.style.transform='';}
+  else expEx(id);
 }
-function dialPointerMove(e,id) {
-  if(!dialDragging[id]) return;
-  const el=document.getElementById('dial-'+id);
-  if(!el) return;
-  const step=parseFloat(el.dataset.step), min=parseFloat(el.dataset.min);
-  const max=parseFloat(el.dataset.max), dec=parseInt(el.dataset.dec);
-  const delta=dialStartY[id]-e.clientY;
-  const steps=Math.round(delta/5);
-  const nv=Math.min(max,Math.max(min,parseFloat((dialStartVal[id]+steps*step).toFixed(dec))));
-  if(parseFloat(el.dataset.val)!==nv) {
-    el.dataset.val=nv;
-    const numEl=document.getElementById('dialnum-'+id);
-    if(numEl) numEl.textContent=nv.toFixed(dec);
-    syncDialToWorkout(id,nv);
-  }
+function expEx(id){
+  WK.forEach(ex=>{const b=document.getElementById('exb-'+ex.id),ch=document.getElementById('ch-'+ex.id);if(b)b.classList.remove('open');if(ch)ch.style.transform='';});
+  const b=document.getElementById('exb-'+id),ch=document.getElementById('ch-'+id);
+  if(b)b.classList.add('open');if(ch)ch.style.transform='rotate(180deg)';
 }
-function dialPointerUp(e,id) { dialDragging[id]=false; }
-function dialChange(id,delta,min,max,dec) {
-  const el=document.getElementById('dial-'+id);
-  if(!el) return;
-  const cur=parseFloat(el.dataset.val);
-  const nv=Math.min(max,Math.max(min,parseFloat((cur+delta).toFixed(dec))));
-  el.dataset.val=nv;
-  const numEl=document.getElementById('dialnum-'+id);
-  if(numEl) numEl.textContent=nv.toFixed(dec);
-  syncDialToWorkout(id,nv);
-}
-function startDialRepeat(id,delta,min,max,dec) {
-  clearTimeout(dialRepeatTimer);
-  dialRepeatTimer=null;
-}
-function syncDialToWorkout(dialId,val) {
-  // dialId format: "weight-{exId}-{setId}" or "reps-{exId}-{setId}"
-  const parts=dialId.split('-');
-  const field=parts[0]; // weight or reps
-  // exId and setId may contain underscores, rejoin by finding exercise and set
-  workoutExercises.forEach(ex=>{
-    ex.sets.forEach(set=>{
-      const testId=`${field}-${ex.id}-${set.id}`;
-      if(testId===dialId) {
-        if(field==='weight') set.weight=val;
-        else set.reps=val;
-        // Update vol display
-        const totalVol=workoutExercises.reduce((t,ex2)=>t+ex2.sets.reduce((s,set2)=>s+set2.weight*set2.reps,0),0);
-        const vd=document.getElementById('workout-vol-display');
-        if(vd) vd.textContent=totalVol>0?`総ボリューム: ${Math.round(totalVol).toLocaleString()} kg`:'';
-      }
-    });
-  });
-}
-
-function toggleExercise(id) {
-  const el=document.getElementById('ex-sets-'+id);
-  const ch=document.getElementById('chevron-'+id);
-  if(!el) return;
-  const isOpen=el.style.display!=='none';
-  if(isOpen) { el.style.display='none'; if(ch) ch.style.transform=''; }
-  else        { expandExercise(id); }
-}
-function expandExercise(id) {
-  // Close all
-  workoutExercises.forEach(ex=>{
-    const el=document.getElementById('ex-sets-'+ex.id);
-    const ch=document.getElementById('chevron-'+ex.id);
-    if(el) el.style.display='none';
-    if(ch) ch.style.transform='';
-  });
-  const el=document.getElementById('ex-sets-'+id);
-  const ch=document.getElementById('chevron-'+id);
-  if(el) el.style.display='block';
-  if(ch) ch.style.transform='rotate(180deg)';
-}
-
-function addSet(exId) {
-  const ex=workoutExercises.find(e=>e.id===exId);
-  if(!ex) return;
+function addSet(eid){
+  const ex=WK.find(e=>e.id===eid);if(!ex)return;
   const last=ex.sets[ex.sets.length-1];
-  ex.sets.push({id:uid(), weight:last?.weight||60, reps:last?.reps||10});
-  renderWorkout();
-  expandExercise(exId);
+  ex.sets.push({id:uid(),weight:last?.weight||60,reps:last?.reps||10});
+  rWk();expEx(eid);
 }
-function removeSet(exId,setId) {
-  const ex=workoutExercises.find(e=>e.id===exId);
-  if(!ex||ex.sets.length<=1) return;
-  ex.sets=ex.sets.filter(s=>s.id!==setId);
-  renderWorkout(); expandExercise(exId);
+function rmSet(eid,sid){
+  const ex=WK.find(e=>e.id===eid);if(!ex||ex.sets.length<=1)return;
+  ex.sets=ex.sets.filter(s=>s.id!==sid);rWk();expEx(eid);
 }
-function removeExercise(id) {
-  workoutExercises=workoutExercises.filter(e=>e.id!==id);
-  renderWorkout();
-}
-function openYouTube(q) {
-  window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,'_blank');
-}
-function copyLastSession() {
-  const last=getSessions()[0];
-  if(!last) return;
-  workoutExercises=last.exercises.map(ex=>({
-    id:uid(), name:ex.exerciseName, yt:PRESETS.find(p=>p.name===ex.exerciseName)?.yt||ex.exerciseName+' フォーム',
-    sets:ex.sets.map(s=>({id:uid(),weight:s.weight,reps:s.reps}))
-  }));
-  renderWorkout();
-  showToast('前回のメニューをコピーしました ✓','#30d158');
-}
-function finishWorkout() {
-  if(!workoutExercises.length) return;
-  const session={
-    id:uid(), date:new Date().toISOString(),
-    startTime:new Date().toISOString(), endTime:new Date().toISOString(),
-    exercises:workoutExercises.map(ex=>({
-      id:uid(), exerciseId:ex.id, exerciseName:ex.name,
-      sets:ex.sets.map(s=>({...s}))
-    }))
-  };
-  addSession(session);
-  showToast('ワークアウト完了！お疲れ様です 💪','#30d158');
-  navigate('home');
+function rmEx(id){WK=WK.filter(e=>e.id!==id);rWk();}
+function oYT(q){window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,'_blank')}
+function cpLast(){
+  const last=gSS()[0];if(!last)return;
+  WK=last.exercises.map(ex=>({id:uid(),name:ex.exerciseName,yt:PR.find(p=>p.name===ex.exerciseName)?.yt||ex.exerciseName+' フォーム',sets:ex.sets.map(s=>({id:uid(),weight:s.weight,reps:s.reps}))}));
+  rWk();toast('前回のメニューをコピーしました ✓','#30d158');
 }
 
-/* =============================================
-   EXERCISE PICKER
-   ============================================= */
-function showExercisePicker() {
-  const modal=document.getElementById('exercise-picker-modal');
-  if(modal) modal.style.display='flex';
-  const input=document.getElementById('exercise-search');
-  if(input) { input.value=''; setTimeout(()=>input.focus(),100); }
-  renderExerciseList('');
+/* 保存 — WKをリセットせずホームへ戻らず続けられる */
+function saveWk(){
+  if(!WK.length)return;
+  const session={id:uid(),date:new Date().toISOString(),startTime:new Date().toISOString(),endTime:new Date().toISOString(),
+    exercises:WK.map(ex=>({id:uid(),exerciseId:ex.id,exerciseName:ex.name,sets:ex.sets.map(s=>({...s}))}))};
+  addSS(session);
+  toast('保存しました 💪 種目を続けて追加できます','#30d158');
+  // WKは残す — ユーザーが引き続き編集・追加可能
 }
-function hideExercisePicker() {
-  const modal=document.getElementById('exercise-picker-modal');
-  if(modal) modal.style.display='none';
+
+/* PICKER */
+let _pkc='すべて';
+function openPk(){
+  document.getElementById('mopk').classList.add('open');
+  const si=document.getElementById('pksrch');if(si){si.value='';setTimeout(()=>si.focus(),60);}
+  rCatT();rPkL('');
 }
-function filterExercises(q) { renderExerciseList(q); }
-function renderExerciseList(query) {
-  const list=document.getElementById('exercise-list');
-  if(!list) return;
-  const q=(query||'').toLowerCase();
-  const filtered=q?PRESETS.filter(p=>p.name.includes(query)||p.muscles.toLowerCase().includes(q)||p.cat.includes(query)):PRESETS;
-  const catColors={'胸':'#ff9f0a','背中':'#0a84ff','脚':'#30d158','肩':'#bf5af2','腕':'#ff453a','体幹':'#64d2ff'};
+function closePk(){document.getElementById('mopk').classList.remove('open');}
+function rCatT(){
+  const el=document.getElementById('pkcats');if(!el)return;
+  el.innerHTML=CATS.map(c=>`<button class="ct ${c===_pkc?'on':''}" onclick="setPkC('${c}')">${c}</button>`).join('');
+}
+function setPkC(c){_pkc=c;rCatT();rPkL(document.getElementById('pksrch')?.value||'');}
+function filtPk(q){rPkL(q);}
+function rPkL(q){
+  const list=document.getElementById('pklist');if(!list)return;
+  const ql=(q||'').toLowerCase();
+  let filtered=PR;
+  if(_pkc!=='すべて')filtered=filtered.filter(p=>p.cat===_pkc);
+  if(ql)filtered=filtered.filter(p=>p.name.includes(q)||p.m.toLowerCase().includes(ql)||p.cat.includes(q));
   list.innerHTML=filtered.map(p=>`
-    <button onclick="addExerciseToWorkout('${p.id}')" style="width:100%;display:flex;align-items:center;gap:14px;padding:14px 20px;background:none;border:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.04);color:#fff;text-align:left;">
-      <div style="width:38px;height:38px;border-radius:10px;flex-shrink:0;background:${catColors[p.cat]||'#0a84ff'}20;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:${catColors[p.cat]||'#0a84ff'};">${p.cat}</div>
-      <div>
-        <p style="font-size:15px;font-weight:600;">${p.name}</p>
-        <p style="font-size:12px;color:var(--t2);margin-top:2px;">${p.muscles}</p>
-      </div>
+    <button onclick="addExWk('${p.id}')" style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 14px;background:none;border:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);color:#fff;text-align:left">
+      <div style="width:30px;height:30px;border-radius:7px;flex-shrink:0;background:${CC[p.cat]||'#0a84ff'}18;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:${CC[p.cat]||'#0a84ff'}">${p.cat.replace('HS(','').replace(')','')}</div>
+      <div style="flex:1;min-width:0"><p style="font-size:12px;font-weight:600">${p.name}</p><p style="font-size:10px;color:var(--t2);margin-top:1px">${p.m}</p></div>
     </button>`).join('')
-  + (q&&!PRESETS.find(p=>p.name===query)?`
-    <button onclick="addCustomExercise('${query}')" style="width:100%;display:flex;align-items:center;gap:14px;padding:16px 20px;background:none;border:none;cursor:pointer;color:#fff;text-align:left;">
-      <div style="width:38px;height:38px;border-radius:10px;flex-shrink:0;background:rgba(48,209,88,0.12);display:flex;align-items:center;justify-content:center;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  +(ql&&!PR.find(p=>p.name===q)?`
+    <button onclick="addCustEx('${q}')" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;background:none;border:none;cursor:pointer;color:#fff;text-align:left">
+      <div style="width:30px;height:30px;border-radius:7px;flex-shrink:0;background:rgba(48,209,88,.12);display:flex;align-items:center;justify-content:center">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </div>
-      <div><p style="font-size:15px;font-weight:600;">「${query}」を追加</p><p style="font-size:12px;color:var(--t2);margin-top:2px;">カスタム種目</p></div>
+      <div><p style="font-size:12px;font-weight:600">「${q}」を追加</p><p style="font-size:10px;color:var(--t2);margin-top:1px">カスタム種目</p></div>
     </button>`:'');
 }
-function addExerciseToWorkout(presetId) {
-  const p=PRESETS.find(x=>x.id===presetId);
-  if(!p) return;
-  workoutExercises.push({id:uid(), name:p.name, yt:p.yt, sets:[{id:uid(),weight:60,reps:10}]});
-  hideExercisePicker();
-  renderWorkout();
+function addExWk(pid){const p=PR.find(x=>x.id===pid);if(!p)return;WK.push({id:uid(),name:p.name,yt:p.yt,sets:[{id:uid(),weight:60,reps:10}]});closePk();rWk();}
+function addCustEx(name){WK.push({id:uid(),name,yt:`${name} フォーム`,sets:[{id:uid(),weight:0,reps:10}]});closePk();rWk();}
+
+/* ── HISTORY ────────────────────────────── */
+let _ht='cal',_cy=new Date().getFullYear(),_cm=new Date().getMonth();
+function setHTab(t){
+  _ht=t;
+  document.getElementById('hvcal').style.display=t==='cal'?'block':'none';
+  document.getElementById('hvlist').style.display=t==='list'?'block':'none';
+  const bc=document.getElementById('hbtcal'),bl=document.getElementById('hbtlist');
+  if(bc){bc.style.background=t==='cal'?'#0a84ff':'none';bc.style.color=t==='cal'?'#fff':'rgba(255,255,255,.55)';}
+  if(bl){bl.style.background=t==='list'?'#0a84ff':'none';bl.style.color=t==='list'?'#fff':'rgba(255,255,255,.55)';}
+  if(t==='list')rHstList();if(t==='cal')rCal();
 }
-function addCustomExercise(name) {
-  workoutExercises.push({id:uid(), name, yt:`${name} フォーム 解説`, sets:[{id:uid(),weight:0,reps:10}]});
-  hideExercisePicker();
-  renderWorkout();
+function cmov(d){_cm+=d;if(_cm>11){_cm=0;_cy++;}if(_cm<0){_cm=11;_cy--;}rCal();}
+function rHist(){
+  const ss=gSS();const c=document.getElementById('hstcnt');if(c)c.textContent=`${ss.length}回のセッション`;
+  setHTab(_ht);
 }
-
-/* =============================================
-   HISTORY
-   ============================================= */
-function renderHistory() {
-  const sessions=getSessions();
-  const countEl=document.getElementById('history-count');
-  if(countEl) countEl.textContent=`${sessions.length}回のセッション`;
-
-  const statsEl=document.getElementById('history-stats');
-  const listEl=document.getElementById('history-list');
-  const emptyEl=document.getElementById('history-empty');
-
-  if(sessions.length===0) {
-    if(statsEl) statsEl.style.display='none';
-    if(listEl) listEl.innerHTML='';
-    if(emptyEl) emptyEl.style.display='flex';
-    return;
+function rCal(){
+  const ss=gSS();
+  const tt=document.getElementById('caltitle');if(tt)tt.textContent=`${_cy}年 ${_cm+1}月`;
+  const trained=new Set();
+  ss.forEach(s=>{const d=new Date(s.date);if(d.getFullYear()===_cy&&d.getMonth()===_cm)trained.add(d.getDate());});
+  const h=document.getElementById('calh');
+  if(h)h.innerHTML=['日','月','火','水','木','金','土'].map(d=>`<div class="chd">${d}</div>`).join('');
+  const g=document.getElementById('calg');if(!g)return;
+  const first=new Date(_cy,_cm,1).getDay(),last=new Date(_cy,_cm+1,0).getDate();
+  const today=new Date(),td=(today.getFullYear()===_cy&&today.getMonth()===_cm)?today.getDate():-1;
+  let cells=Array(first).fill('<div></div>');
+  for(let d=1;d<=last;d++){
+    const cls=['cday',trained.has(d)?'tr':'',d===td?'td':''].filter(Boolean).join(' ');
+    cells.push(`<div class="${cls}" onclick="showCDay(${d})">${d}</div>`);
   }
-  if(emptyEl) emptyEl.style.display='none';
-
-  // Stats
-  const totalVol=sessions.reduce((t,s)=>t+calcVol(s),0);
-  const avgVol=sessions.length?totalVol/sessions.length:0;
-  if(statsEl) {
-    statsEl.style.display='grid';
-    const icons=[
-      `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-      `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
-      `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff9f0a" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>`,
-    ];
-    const data=[
-      {label:'合計回数',val:`${sessions.length}`,unit:'回'},
-      {label:'総ボリューム',val:totalVol>999?(totalVol/1000).toFixed(1):`${Math.round(totalVol)}`,unit:totalVol>999?'t':'kg'},
-      {label:'平均Vol',val:avgVol>999?(avgVol/1000).toFixed(1):`${Math.round(avgVol)}`,unit:avgVol>999?'t':'kg'},
-    ];
-    statsEl.innerHTML=data.map((d,i)=>`<div class="card" style="padding:14px 12px;">
-      ${icons[i]}
-      <p style="font-size:20px;font-weight:800;letter-spacing:-0.5px;line-height:1;margin-top:8px;">${d.val}<span style="font-size:11px;font-weight:400;margin-left:2px;color:var(--t3)">${d.unit}</span></p>
-      <p style="font-size:11px;margin-top:4px;color:var(--t3)">${d.label}</p>
-    </div>`).join('');
+  g.innerHTML=cells.join('');
+  const det=document.getElementById('caldet');
+  if(det)det.innerHTML=trained.size>0?`<div class="card" style="padding:9px 11px;border-color:rgba(10,132,255,.2)"><p style="font-size:11px;color:var(--t2)">今月のトレーニング: <strong style="color:#0a84ff">${trained.size}回</strong></p></div>`:
+    `<p style="font-size:11px;color:var(--t3);text-align:center;padding:8px 0">日付をタップすると詳細表示</p>`;
+}
+function showCDay(day){
+  const ss=gSS();const tgt=`${_cy}-${String(_cm+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  const found=ss.filter(s=>s.date.startsWith(tgt));
+  const det=document.getElementById('caldet');if(!det)return;
+  if(!found.length){det.innerHTML=`<p style="font-size:11px;color:var(--t3);text-align:center;padding:8px 0">${_cm+1}月${day}日 — 記録なし</p>`;return;}
+  det.innerHTML=found.map(s=>`<div class="card" style="padding:10px 12px;border-color:rgba(10,132,255,.18)">
+    <p style="font-size:11px;font-weight:700;color:#0a84ff;margin-bottom:6px">${_cm+1}月${day}日 · ${fv(vol(s))}</p>
+    ${s.exercises.map(ex=>`<p style="font-size:11px;color:var(--t2);padding:2px 0">${ex.exerciseName} — ${ex.sets.length}セット</p>`).join('')}
+  </div>`).join('');
+}
+function rHstList(){
+  const ss=gSS();
+  const se=document.getElementById('hstats'),le=document.getElementById('hstlist'),ee=document.getElementById('hstempty');
+  if(ss.length===0){if(se)se.style.display='none';if(le)le.innerHTML='';if(ee)ee.style.display='block';return;}
+  if(ee)ee.style.display='none';
+  const tv=ss.reduce((t,s)=>t+vol(s),0),av=tv/ss.length;
+  if(se){
+    se.style.display='grid';
+    se.innerHTML=[{l:'合計',v:ss.length,u:'回',c:'#0a84ff'},{l:'総Vol',v:fv(tv),u:'',c:'#30d158'},{l:'平均',v:fv(av),u:'',c:'#ff9f0a'}]
+      .map(d=>`<div class="card" style="padding:9px 10px"><p style="font-size:14px;font-weight:800;line-height:1;color:${d.c}">${d.v}<span style="font-size:8px;font-weight:400;margin-left:1px;color:var(--t3)">${d.u}</span></p><p style="font-size:9px;margin-top:3px;color:var(--t3)">${d.l}</p></div>`).join('');
   }
-
-  // Session list
-  if(listEl) {
-    listEl.innerHTML=sessions.map(s=>{
-      const vol=calcVol(s);
-      const dur=s.endTime?Math.round((new Date(s.endTime)-new Date(s.startTime))/60000):null;
-      const exNames=s.exercises.slice(0,2).map(e=>e.exerciseName).join('・');
-      const more=s.exercises.length>2?` +${s.exercises.length-2}`:'';
-      const dt=new Date(s.date).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
-      return `<div>
-        <button onclick="toggleHistoryDetail('${s.id}')" id="hist-btn-${s.id}" style="width:100%;text-align:left;cursor:pointer;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:16px;color:#fff;transition:background 0.2s;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:40px;height:40px;border-radius:12px;flex-shrink:0;background:rgba(10,132,255,0.1);display:flex;align-items:center;justify-content:center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
-            </div>
-            <div style="flex:1;min-width:0;">
-              <p style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${exNames}${more}</p>
-              <p style="font-size:12px;margin-top:2px;color:var(--t2);">${dt}</p>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-              <div style="text-align:right;">
-                <p style="font-size:14px;font-weight:800;">${fmtVol(vol)}</p>
-                ${dur?`<p style="font-size:11px;color:var(--t3);margin-top:2px;">${dur}分</p>`:''}
-              </div>
-              <button onclick="event.stopPropagation();deleteHistorySession('${s.id}')" style="padding:7px;border-radius:10px;background:rgba(255,69,58,0.1);border:none;cursor:pointer;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,69,58,0.7)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-              </button>
-            </div>
+  if(le)le.innerHTML=ss.map(s=>{
+    const v=vol(s),dur=s.endTime?Math.round((new Date(s.endTime)-new Date(s.startTime))/60000):null;
+    const nm=s.exercises.slice(0,2).map(e=>e.exerciseName).join('・')+(s.exercises.length>2?` +${s.exercises.length-2}`:'');
+    const dt=new Date(s.date).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'});
+    return `<div>
+      <button onclick="togHD('${s.id}')" id="hb-${s.id}" style="width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--cb);border-radius:11px;padding:10px 11px;color:#fff">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:30px;height:30px;border-radius:8px;flex-shrink:0;background:rgba(10,132,255,.1);display:flex;align-items:center;justify-content:center">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
           </div>
-        </button>
-        <div id="hist-detail-${s.id}" style="display:none;background:rgba(10,132,255,0.04);border:1px solid rgba(10,132,255,0.15);border-top:none;border-radius:0 0 20px 20px;padding:14px 16px;">
-          ${s.exercises.map(ex=>`
-            <div style="margin-bottom:14px;">
-              <p style="font-size:12px;font-weight:700;color:#0a84ff;margin-bottom:8px;">${ex.exerciseName}</p>
-              <div style="display:grid;grid-template-columns:28px 1fr 1fr 1fr;gap:4px;">
-                <div style="font-size:10px;text-align:center;color:var(--t3);padding-bottom:4px;">SET</div>
-                <div style="font-size:10px;text-align:center;color:var(--t3);padding-bottom:4px;">重量</div>
-                <div style="font-size:10px;text-align:center;color:var(--t3);padding-bottom:4px;">回数</div>
-                <div style="font-size:10px;text-align:center;color:var(--t3);padding-bottom:4px;">Vol</div>
-                ${ex.sets.map((set,si)=>`
-                  <div style="font-size:12px;text-align:center;color:var(--t2);padding:2px 0;">${si+1}</div>
-                  <div style="font-size:12px;text-align:center;font-weight:600;padding:2px 0;">${set.weight}kg</div>
-                  <div style="font-size:12px;text-align:center;font-weight:600;padding:2px 0;">${set.reps}回</div>
-                  <div style="font-size:12px;text-align:center;color:var(--t2);padding:2px 0;">${set.weight*set.reps}</div>
-                `).join('')}
-              </div>
-            </div>`).join('')}
+          <div style="flex:1;min-width:0"><p style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nm}</p><p style="font-size:10px;margin-top:1px;color:var(--t2)">${dt}${dur?` · ${dur}分`:''}</p></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+            <span style="font-size:11px;font-weight:700">${fv(v)}</span>
+            <button onclick="event.stopPropagation();dSS('${s.id}')" style="padding:4px;border-radius:7px;background:rgba(255,69,58,.1);border:none;cursor:pointer">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,69,58,.7)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </div>
         </div>
-      </div>`;
-    }).join('');
-  }
+      </button>
+      <div id="hd-${s.id}" style="display:none;background:rgba(10,132,255,.04);border:1px solid rgba(10,132,255,.13);border-top:none;border-radius:0 0 11px 11px;padding:9px 11px">
+        ${s.exercises.map(ex=>`<p style="font-size:10px;font-weight:700;color:#0a84ff;margin-bottom:4px;margin-top:6px">${ex.exerciseName}</p>
+          <table class="ht"><tr><th>SET</th><th>重量</th><th>回数</th><th>Vol</th></tr>
+          ${ex.sets.map((set,si)=>`<tr><td>${si+1}</td><td class="v">${set.weight}kg</td><td class="v">${set.reps}回</td><td>${set.weight*set.reps}</td></tr>`).join('')}</table>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
 }
+let _ohd=null;
+function togHD(id){
+  const d=document.getElementById('hd-'+id),b=document.getElementById('hb-'+id);if(!d)return;
+  if(_ohd&&_ohd!==id){const p=document.getElementById('hd-'+_ohd),pb=document.getElementById('hb-'+_ohd);if(p)p.style.display='none';if(pb){pb.style.borderRadius='11px';pb.style.borderColor='var(--cb)';}}
+  const open=d.style.display!=='none';
+  if(open){d.style.display='none';if(b){b.style.borderRadius='11px';b.style.borderColor='var(--cb)';}  _ohd=null;}
+  else{d.style.display='block';if(b){b.style.borderRadius='11px 11px 0 0';b.style.borderColor='rgba(10,132,255,.24)';}  _ohd=id;}
+}
+function dSS(id){if(!confirm('削除しますか？'))return;delSS(id);rHstList();toast('削除しました');}
 
-let openHistoryId=null;
-function toggleHistoryDetail(id) {
-  const detail=document.getElementById('hist-detail-'+id);
-  const btn=document.getElementById('hist-btn-'+id);
-  if(!detail) return;
-  if(openHistoryId&&openHistoryId!==id) {
-    const prev=document.getElementById('hist-detail-'+openHistoryId);
-    const prevBtn=document.getElementById('hist-btn-'+openHistoryId);
-    if(prev) prev.style.display='none';
-    if(prevBtn) { prevBtn.style.background='rgba(255,255,255,0.04)'; prevBtn.style.borderColor='rgba(255,255,255,0.07)'; prevBtn.style.borderRadius='20px'; }
-  }
-  const isOpen=detail.style.display!=='none';
-  if(isOpen) {
-    detail.style.display='none';
-    if(btn) { btn.style.background='rgba(255,255,255,0.04)'; btn.style.borderColor='rgba(255,255,255,0.07)'; btn.style.borderRadius='20px'; }
-    openHistoryId=null;
-  } else {
-    detail.style.display='block';
-    if(btn) { btn.style.background='rgba(10,132,255,0.07)'; btn.style.borderColor='rgba(10,132,255,0.28)'; btn.style.borderRadius='20px 20px 0 0'; }
-    openHistoryId=id;
-  }
+/* ── SETTINGS ───────────────────────────── */
+function rSet(){
+  const k=DB.get(K.GEM,'');const ki=document.getElementById('gemkey');if(ki)ki.value=k?'●'.repeat(Math.min(k.length,18)):'';
+  const sc=document.getElementById('cfgcnt');if(sc)sc.textContent=gSS().length+'回';
 }
-function deleteHistorySession(id) {
-  if(!confirm('このセッションを削除しますか？')) return;
-  deleteSession(id); renderHistory();
-  showToast('削除しました');
+function svGem(){
+  const v=document.getElementById('gemkey')?.value.trim();if(!v||v.startsWith('●')){toast('キーを入力してください');return;}
+  DB.set(K.GEM,v);DB.del(K.ADV);toast('保存しました ✓','#30d158');rSet();
 }
+function expData(){
+  const blob=new Blob([JSON.stringify({sessions:gSS(),at:new Date().toISOString(),v:'3.1'},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`nextlift-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
+  toast('エクスポートしました ✓','#30d158');
+}
+function impData(){document.getElementById('impfile').click();}
+function hdImp(e){
+  const file=e.target.files[0];if(!file)return;
+  const fr=new FileReader();
+  fr.onload=ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);if(!d.sessions)throw 0;
+      const ex=new Set(gSS().map(s=>s.id));
+      const merged=[...gSS(),...d.sessions.filter(s=>!ex.has(s.id))];
+      merged.sort((a,b)=>new Date(b.date)-new Date(a.date));
+      svSS(merged);toast(`${d.sessions.length}件インポートしました ✓`,'#30d158');rSet();
+    }catch{toast('インポート失敗','#ff453a');}
+  };fr.readAsText(file);e.target.value='';
+}
+function clrData(){if(!confirm('全データを削除しますか？\n取り消せません。'))return;[K.SS,K.ADV].forEach(k=>DB.del(k));toast('削除しました');rSet();}
 
-/* =============================================
-   SETTINGS
-   ============================================= */
-function renderSettings() {
-  const ki=document.getElementById('openai-key-input');
-  if(ki) { const k=DB.get(KEYS.OPENAI,''); ki.value=k?'●'.repeat(Math.min(k.length,20)):''; }
-  const yi=document.getElementById('yt-key-input');
-  if(yi) { const k=DB.get(KEYS.YT,''); yi.value=k?'●'.repeat(Math.min(k.length,20)):''; }
-  const sc=document.getElementById('settings-session-count');
-  if(sc) sc.textContent=getSessions().length+'回';
-}
-function saveOpenAIKey() {
-  const v=document.getElementById('openai-key-input')?.value.trim();
-  if(!v||v.startsWith('●')) { showToast('キーを入力してください'); return; }
-  DB.set(KEYS.OPENAI,v);
-  DB.del(KEYS.ADVICE); // Invalidate cache
-  showToast('OpenAI APIキーを保存しました ✓','#30d158');
-  renderSettings();
-}
-function saveYTKey() {
-  const v=document.getElementById('yt-key-input')?.value.trim();
-  if(!v||v.startsWith('●')) { showToast('キーを入力してください'); return; }
-  DB.set(KEYS.YT,v);
-  showToast('YouTube APIキーを保存しました ✓','#30d158');
-  renderSettings();
-}
-function exportData() {
-  const data={sessions:getSessions(),exportedAt:new Date().toISOString(),version:'2.0'};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url; a.download=`nextlift-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click(); URL.revokeObjectURL(url);
-  showToast('データをエクスポートしました ✓','#30d158');
-}
-function confirmClearData() {
-  if(confirm('すべてのトレーニングデータを削除しますか？\nこの操作は取り消せません。')) {
-    [KEYS.SESSIONS,KEYS.ADVICE].forEach(k=>DB.del(k));
-    showToast('データを削除しました');
-    renderSettings();
-  }
-}
-
-/* =============================================
-   VISION (MediaPipe)
-   ============================================= */
-let visionActive=false;
-let visionStream=null;
-let visionAnimFrame=0;
-let mpPose=null;
-let mpReady=false;
-let repCount=0, repPhase='idle';
-
-// Load MediaPipe
-(function loadMP() {
-  const check=()=>{
-    if(window.Pose) {
-      try {
-        mpPose=new window.Pose({
-          locateFile:(f)=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose/${f}`
-        });
-        mpPose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
-        mpPose.onResults(onPoseResults);
-        mpPose.initialize().then(()=>{
-          mpReady=true;
-          const dot=document.getElementById('mp-status-dot');
-          const txt=document.getElementById('mp-status-text');
-          if(dot) dot.style.background='#30d158';
-          if(txt) txt.textContent='MediaPipe 準備完了';
-        }).catch(()=>{
-          mpReady=true;
-          const dot=document.getElementById('mp-status-dot');
-          if(dot) dot.style.background='#ff453a';
-        });
-      } catch {}
-    } else setTimeout(check,500);
-  };
-  setTimeout(check,1000);
+/* ── VISION (MediaPipe) ─────────────────── */
+let vA=false,vSt=null,vFr=0,mpP=null,mpOK=false,rCnt=0,rPh='idle';
+(function initMP(){
+  const chk=()=>{
+    if(window.Pose){
+      try{
+        mpP=new window.Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose/${f}`});
+        mpP.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:.5,minTrackingConfidence:.5});
+        mpP.onResults(onP);
+        mpP.initialize().then(()=>{mpOK=true;const d=document.getElementById('mpdot'),t=document.getElementById('mptxt');if(d)d.style.background='#30d158';if(t)t.textContent='MediaPipe 準備完了';}).catch(()=>{mpOK=true;});
+      }catch{}
+    }else setTimeout(chk,600);
+  };setTimeout(chk,1000);
 })();
-
-function calcAngle(a,b,c) {
-  const rad=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);
-  let ang=Math.abs(rad*180/Math.PI);
-  if(ang>180) ang=360-ang;
-  return ang;
-}
-
-function onPoseResults(results) {
-  const canvas=document.getElementById('vision-canvas');
-  if(!canvas||!visionActive) return;
-  const ctx=canvas.getContext('2d');
-  if(!ctx) return;
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  if(!results.poseLandmarks) return;
-
-  const lms=results.poseLandmarks;
-  const CONNS=[[11,13],[13,15],[12,14],[14,16],[11,12],[23,24],[11,23],[12,24],[23,25],[25,27],[24,26],[26,28]];
-  ctx.strokeStyle='rgba(10,132,255,0.75)'; ctx.lineWidth=2.5;
-  CONNS.forEach(([a,b])=>{
-    const pa=lms[a],pb=lms[b];
-    if(pa&&pb&&(pa.visibility||1)>0.5&&(pb.visibility||1)>0.5) {
-      ctx.beginPath(); ctx.moveTo(pa.x*canvas.width,pa.y*canvas.height);
-      ctx.lineTo(pb.x*canvas.width,pb.y*canvas.height); ctx.stroke();
-    }
-  });
-  lms.forEach(lm=>{
-    if((lm.visibility||1)>0.5) {
-      ctx.fillStyle='#0a84ff'; ctx.beginPath();
-      ctx.arc(lm.x*canvas.width,lm.y*canvas.height,5,0,2*Math.PI); ctx.fill();
-    }
-  });
-
+function angC(a,b,c){const r=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);let v=Math.abs(r*180/Math.PI);if(v>180)v=360-v;return v;}
+function onP(res){
+  const cv=document.getElementById('vcvs');if(!cv||!vA)return;
+  const ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+  if(!res.poseLandmarks)return;
+  const lms=res.poseLandmarks;
+  const CN=[[11,13],[13,15],[12,14],[14,16],[11,12],[23,24],[11,23],[12,24],[23,25],[25,27],[24,26],[26,28]];
+  ctx.strokeStyle='rgba(10,132,255,.75)';ctx.lineWidth=2.5;
+  CN.forEach(([a,b])=>{const pa=lms[a],pb=lms[b];if(pa&&pb&&(pa.visibility||1)>.5&&(pb.visibility||1)>.5){ctx.beginPath();ctx.moveTo(pa.x*cv.width,pa.y*cv.height);ctx.lineTo(pb.x*cv.width,pb.y*cv.height);ctx.stroke();}});
+  lms.forEach(lm=>{if((lm.visibility||1)>.5){ctx.fillStyle='#0a84ff';ctx.beginPath();ctx.arc(lm.x*cv.width,lm.y*cv.height,4,0,2*Math.PI);ctx.fill();}});
   const hip=lms[23],knee=lms[25],ankle=lms[27];
-  if(hip&&knee&&ankle&&(hip.visibility||1)>0.5&&(knee.visibility||1)>0.5&&(ankle.visibility||1)>0.5) {
-    const angle=calcAngle(hip,knee,ankle);
-    updateVisionAngle(Math.round(angle));
-
-    let fb='', fbColor='rgba(255,255,255,0.5)';
-    if(angle<100) {
-      if(repPhase!=='down') repPhase='down';
-      if(angle<80) { fb='深いスクワット！完璧です'; fbColor='#30d158'; }
-      else { fb='もう少し深く下げて'; fbColor='#ffd60a'; }
-    } else if(angle>160) {
-      if(repPhase==='down') {
-        repCount++;
-        fb=`素晴らしい！${repCount}レップ完了 🔥`; fbColor='#30d158';
-        animateRepCount();
-      } else { fb='スクワット準備OK'; fbColor='rgba(255,255,255,0.6)'; }
-      repPhase='up';
-    }
-
-    const kneeDrift=Math.abs(lms[25].x-(lms[23].x+lms[27].x)/2);
-    if(kneeDrift>0.06&&repPhase==='down') { fb='膝が内側に入っています！注意'; fbColor='#ff453a'; }
-
-    if(fb) updateVisionFeedback(fb,fbColor);
-    updateVisionPhase();
+  if(hip&&knee&&ankle&&(hip.visibility||1)>.5&&(knee.visibility||1)>.5&&(ankle.visibility||1)>.5){
+    const a=angC(hip,knee,ankle);
+    const av=document.getElementById('vangv'),ab=document.getElementById('vangle');if(av)av.textContent=Math.round(a);if(ab)ab.style.display='block';
+    let fb='',fc='rgba(255,255,255,.5)';
+    if(a<100){rPh='down';if(a<80){fb='深いスクワット！完璧';fc='#30d158';}else{fb='もう少し深く';fc='#ffd60a';}}
+    else if(a>160){if(rPh==='down'){rCnt++;fb=`${rCnt}レップ完了 🔥`;fc='#30d158';const rc=document.getElementById('vreps');if(rc){rc.style.animation='none';rc.getBoundingClientRect();rc.style.animation='bop .3s ease both';}}else{fb='準備OK';fc='rgba(255,255,255,.6)';}rPh='up';}
+    const kd=Math.abs(lms[25].x-(lms[23].x+lms[27].x)/2);if(kd>.06&&rPh==='down'){fb='膝が内側！注意';fc='#ff453a';}
+    if(fb){const ft=document.getElementById('vfbt');if(ft){ft.textContent=fb;ft.style.color=fc;}const fc2=document.getElementById('vfb');if(fc2)fc2.style.borderColor=fc+'40';}
+    const rc=document.getElementById('vreps'),ph=document.getElementById('vphase');
+    if(rc)rc.textContent=rCnt;
+    if(ph){if(rPh==='down'){ph.textContent='↓';ph.style.color='#ff9f0a';}else if(rPh==='up'){ph.textContent='↑';ph.style.color='#30d158';}else{ph.textContent='—';ph.style.color='rgba(255,255,255,.4)';}}
   }
 }
-
-function updateVisionAngle(deg) {
-  const el=document.getElementById('vision-angle-badge');
-  const v=document.getElementById('vision-angle-val');
-  if(el) el.style.display='block';
-  if(v) v.textContent=deg;
-}
-function updateVisionFeedback(txt,color) {
-  const el=document.getElementById('vision-fb-text');
-  const icon=document.getElementById('vision-fb-icon');
-  const card=document.getElementById('vision-feedback');
-  if(el) { el.textContent=txt; el.style.color=color; }
-  if(icon) icon.style.stroke=color;
-  if(card) card.style.borderColor=color+'40';
-}
-function updateVisionPhase() {
-  const rc=document.getElementById('vision-rep-count');
-  const ph=document.getElementById('vision-phase-icon');
-  if(rc) rc.textContent=repCount;
-  if(ph) {
-    if(repPhase==='down') { ph.textContent='↓'; ph.style.color='#ff9f0a'; }
-    else if(repPhase==='up') { ph.textContent='↑'; ph.style.color='#30d158'; }
-    else { ph.textContent='—'; ph.style.color='rgba(255,255,255,0.4)'; }
-  }
-}
-function animateRepCount() {
-  const el=document.getElementById('vision-rep-count');
-  if(!el) return;
-  el.style.animation='none';
-  el.getBoundingClientRect(); // reflow
-  el.style.animation='countUp 0.35s cubic-bezier(0.22,1,0.36,1) both';
-}
-
-async function toggleCamera() {
-  if(visionActive) { stopCamera(); return; }
-  const btn=document.getElementById('vision-toggle-btn');
-  if(btn) btn.innerHTML=`<div style="width:20px;height:20px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin 1s linear infinite;"></div>起動中...`;
-
-  try {
+async function togCam(){
+  if(vA){stpCam();return;}
+  const btn=document.getElementById('vcbtn');
+  if(btn)btn.innerHTML='<div style="width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin 1s linear infinite"></div>起動中...';
+  try{
     const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-    visionStream=stream;
-    const video=document.getElementById('vision-video');
-    const canvas=document.getElementById('vision-canvas');
-    const ph=document.getElementById('vision-placeholder');
-    if(video) { video.srcObject=stream; await video.play(); video.style.display='block'; }
-    if(canvas) { canvas.style.display='block'; canvas.width=640; canvas.height=480; }
-    if(ph) ph.style.display='none';
-    const counters=document.getElementById('vision-counters');
-    if(counters) counters.style.display='grid';
-    const ab=document.getElementById('vision-angle-badge');
-    if(ab) ab.style.display='none';
-    visionActive=true; repCount=0; repPhase='idle';
-
-    if(btn) {
-      btn.style.background='rgba(255,69,58,0.12)';
-      btn.style.border='1px solid rgba(255,69,58,0.3)';
-      btn.style.color='#ff453a';
-      btn.style.boxShadow='none';
-      btn.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34"/></svg>カメラ停止`;
-    }
-
-    const loop=async()=>{
-      if(!visionActive) return;
-      if(mpPose&&mpReady&&video) {
-        try { await mpPose.send({image:video}); } catch {}
-      }
-      visionAnimFrame=requestAnimationFrame(loop);
-    };
-    visionAnimFrame=requestAnimationFrame(loop);
-
-  } catch(e) {
-    const err=document.getElementById('vision-error');
-    const msg=document.getElementById('vision-error-msg');
-    const ph=document.getElementById('vision-placeholder');
-    if(ph) ph.style.display='none';
-    if(err) err.style.display='flex';
-    if(msg) msg.textContent=e.message||'カメラへのアクセスに失敗しました';
-    if(btn) { btn.style.background='#0a84ff'; btn.style.border='none'; btn.style.color='#fff'; btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>カメラ起動'; }
+    vSt=stream;const vid=document.getElementById('vvid'),cv=document.getElementById('vcvs'),ph=document.getElementById('vph');
+    if(vid){vid.srcObject=stream;await vid.play();vid.style.display='block';}
+    if(cv){cv.style.display='block';cv.width=640;cv.height=480;}
+    if(ph)ph.style.display='none';
+    const cts=document.getElementById('vcnts');if(cts)cts.style.display='grid';
+    vA=true;rCnt=0;rPh='idle';
+    if(btn){btn.style.background='rgba(255,69,58,.12)';btn.style.border='1px solid rgba(255,69,58,.3)';btn.style.boxShadow='none';btn.style.color='#ff453a';btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34"/></svg>停止';}
+    const loop=async()=>{if(!vA)return;if(mpP&&mpOK&&vid)try{await mpP.send({image:vid});}catch{}vFr=requestAnimationFrame(loop);};vFr=requestAnimationFrame(loop);
+  }catch(e){
+    const err=document.getElementById('verr'),ph=document.getElementById('vph');if(ph)ph.style.display='none';
+    if(err){err.style.display='flex';document.getElementById('verrmsg').textContent=e.message||'カメラアクセス失敗';}
+    if(btn){btn.style.background='#0a84ff';btn.style.border='none';btn.style.color='#fff';btn.style.boxShadow='0 3px 12px rgba(10,132,255,.3)';btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>カメラ起動';}
   }
 }
-function stopCamera() {
-  visionActive=false;
-  cancelAnimationFrame(visionAnimFrame);
-  visionStream?.getTracks().forEach(t=>t.stop());
-  visionStream=null;
-  const video=document.getElementById('vision-video');
-  const canvas=document.getElementById('vision-canvas');
-  const ph=document.getElementById('vision-placeholder');
-  const counters=document.getElementById('vision-counters');
-  const ab=document.getElementById('vision-angle-badge');
-  if(video) { video.srcObject=null; video.style.display='none'; }
-  if(canvas) { canvas.style.display='none'; const ctx=canvas.getContext('2d'); if(ctx) ctx.clearRect(0,0,canvas.width,canvas.height); }
-  if(ph) ph.style.display='flex';
-  if(counters) counters.style.display='none';
-  if(ab) ab.style.display='none';
-  const btn=document.getElementById('vision-toggle-btn');
-  if(btn) { btn.style.background='#0a84ff'; btn.style.border='none'; btn.style.color='#fff'; btn.style.boxShadow='0 4px 22px rgba(10,132,255,0.4)'; btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>カメラ起動'; }
-  updateVisionFeedback('カメラを起動してスクワットを始めてください','rgba(255,255,255,0.5)');
-  repCount=0; repPhase='idle';
+function stpCam(){
+  vA=false;cancelAnimationFrame(vFr);vSt?.getTracks().forEach(t=>t.stop());vSt=null;
+  const vid=document.getElementById('vvid'),cv=document.getElementById('vcvs'),ph=document.getElementById('vph');
+  const cts=document.getElementById('vcnts'),ab=document.getElementById('vangle');
+  if(vid){vid.srcObject=null;vid.style.display='none';}if(cv){cv.style.display='none';cv.getContext('2d')?.clearRect(0,0,cv.width,cv.height);}
+  if(ph)ph.style.display='flex';if(cts)cts.style.display='none';if(ab)ab.style.display='none';
+  const btn=document.getElementById('vcbtn');
+  if(btn){btn.style.background='#0a84ff';btn.style.border='none';btn.style.color='#fff';btn.style.boxShadow='0 3px 12px rgba(10,132,255,.3)';btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>カメラ起動';}
+  const ft=document.getElementById('vfbt');if(ft){ft.textContent='カメラを起動してください';ft.style.color='var(--t2)';}
+  rCnt=0;rPh='idle';
 }
 
-/* =============================================
-   INIT
-   ============================================= */
-document.addEventListener('DOMContentLoaded', ()=>{
-  renderHome();
-
-  // Handle back button / swipe
-  document.addEventListener('keydown', e=>{
-    if(e.key==='Escape') hideExercisePicker();
-  });
+/* ── INIT ───────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  rHome();rCal();
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePk();});
 });
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
-
 </body>
 </html>
